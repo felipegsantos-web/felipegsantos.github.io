@@ -4,6 +4,27 @@
 # `summary_en` / `summary_es`: one line on the topic of the piece (not what Felipe argues), a noun phrase ending in a period, at most 100 characters; every entry has both and the page shows the one in its own language. No dashes (scripts/check_media.py).
 # `with`: op-eds only (`role: oped`); co-authors, used as authors in the JSON-LD and not shown on the page.
 # `url`: link to the piece.
+# `schema_type`: optional, rarely used. Schema.org type of the JSON-LD item, instead of the one derived from `role` (op-ed: OpinionNewsArticle, guest: PodcastEpisode, quoted: NewsArticle). Only `VideoObject` is supported besides those, for a TV or video segment.
+- id: 2026-la-septima
+  # Felipe's segment runs from 1:25:40 to 1:32:48 of the video (the t=5140s in the url opens it at the start).
+  outlet: La Séptima (La Diana)
+  date: '2026-12-09'
+  role: guest
+  schema_type: VideoObject
+  headline: La Diana, 9 de diciembre de 2026
+  language: es
+  summary_en: Far-right groups gearing up to influence a possible PP and Vox government.
+  summary_es: Los grupos de ultraderecha que se preparan para influir en un posible gobierno de PP y Vox.
+  url: https://www.youtube.com/watch?v=iz1lQmvthk4&t=5140s
+- id: 2026-eldiario-es
+  outlet: elDiario.es
+  date: '2026-12-08'
+  role: quoted
+  headline: Las organizaciones ultra se preparan para influir en el futuro Gobierno
+  language: es
+  summary_en: Ultraconservative groups such as HazteOir and NEOS preparing to influence the next government.
+  summary_es: Grupos ultraconservadores como HazteOir y NEOS que se preparan para influir en el próximo gobierno.
+  url: https://www.eldiario.es/sociedad/organizaciones-ultra-preparan-influir-futuro-gobierno_1_13708906.html
 - id: 2026-el-pais-2
   outlet: El País
   date: '2026-10-25'
