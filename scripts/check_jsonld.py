@@ -8,7 +8,8 @@ Usage: python3 scripts/check_jsonld.py [SITE_DIR]   (default: _site)
 * each publication block has the authors (or editors) of publications.yml, in the same order, with Felipe as {"@id": ".../#person"};
 * every page, the root page and the 404 page included, defines the Person (@id .../#person) exactly once, with the alternateName list of profile.yml
   (references by @id do not count);
-* the media pages (EN and ES) have an ItemList with one item per entry of media.yml, in the same order, with the type, publisher and
+* the media pages (EN and ES) have an ItemList with one item per entry of media.yml, in the same order, with the type (`schema_type` if the entry
+  has one, else the one its role calls for; VideoObject has name and uploadDate instead of headline and datePublished), publisher and
   author or mentions that the entry's role calls for.
 """
 import json
@@ -49,8 +50,12 @@ def check_media(block, media):
     errors = []
     for pos, (it, m) in enumerate(zip(items, media), 1):
         node = it.get("item", {})
+        ld_type = m.get("schema_type") or MEDIA_TYPES[m["role"]]
+        if ld_type not in {*MEDIA_TYPES.values(), "VideoObject"}:
+            errors.append(f"media item {pos} ({m['id']}): unsupported schema_type {ld_type!r}")
+        title_key, date_key = ("name", "uploadDate") if ld_type == "VideoObject" else ("headline", "datePublished")
         want = {
-            "@type": MEDIA_TYPES[m["role"]], "headline": m["headline"], "url": m["url"], "datePublished": str(m["date"]),
+            "@type": ld_type, title_key: m["headline"], "url": m["url"], date_key: str(m["date"]),
             "inLanguage": m["language"], "publisher": {"@type": "Organization", "name": m["outlet"]},
         }
         for k, v in want.items():

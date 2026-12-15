@@ -68,7 +68,7 @@ Optional fields: `venue_es` (if the Spanish line differs), `book_title`, `publis
 
 ### A media item
 
-Add an entry at the top of `_data/media.yml` (newest first) with: `id`, `outlet`, `date` (`YYYY-MM-DD`, or `YYYY-MM`), `role` (`quoted`, `guest` or `oped`), `headline` (as published, never translated), `language` of the piece (`es` or `en`), `with` (op-eds only: the co-authors, used as authors in the structured data and not shown on the page), `summary_en` and `summary_es`, and `url`. Both summaries are required: one line on the topic of the piece (not what Felipe argues), a noun phrase ending in a period, at most 100 characters, with no dashes. The page shows the summary in its own language under every headline, whatever the language of the piece.
+Add an entry at the top of `_data/media.yml` (newest first) with: `id`, `outlet`, `date` (`YYYY-MM-DD`, or `YYYY-MM`), `role` (`quoted`, `guest` or `oped`), `headline` (as published, never translated), `language` of the piece (`es` or `en`), `with` (op-eds only: the co-authors, used as authors in the structured data and not shown on the page), `summary_en` and `summary_es`, `url`, and, rarely, `schema_type`. Both summaries are required: one line on the topic of the piece (not what Felipe argues), a noun phrase ending in a period, at most 100 characters, with no dashes. The page shows the summary in its own language under every headline, whatever the language of the piece. `schema_type` is optional and rarely used: it replaces the schema.org type of the structured data, which is otherwise derived from `role`. The only value in use is `VideoObject`, for a TV segment on YouTube (it publishes `name` and `uploadDate` instead of `headline` and `datePublished`). Anything such as the minutes of a segment goes in a YAML comment on the entry, not on the page.
 
 ### A project
 
@@ -76,7 +76,7 @@ Add an entry to `_data/projects.yml` with `status: current` or `past` (newest fi
 
 ### A news item
 
-Add an entry at the top of `_data/news.yml` (the homepage shows them in file order). `ref` is the id of the media or publication entry it points to (used for the analytics event name). For a media item, `text_en` / `text_es` is the sentence after the outlet (the headline is not shown, so the entry is entirely in the page's language). For a publication, `link` is the linked text and `rest_en` / `rest_es` the text after it. Keep the list to three entries: drop the oldest when adding a new one.
+Add an entry at the top of `_data/news.yml` (the homepage shows them in file order). `ref` is the id of the media or publication entry it points to (used for the analytics event name). For a media item, `text_en` / `text_es` is the sentence after the outlet (the headline is not shown, so the entry is entirely in the page's language). For a publication, `link` is the linked text and `rest_en` / `rest_es` the text after it; `lead_en` / `lead_es` (text before the link) and `link_en` / `link_es` (linked text per language) are optional, and an item without `type` has no badge label (the conference item). Keep the list to three entries: drop the oldest when adding a new one.
 
 Interface strings (navigation, buttons, filter labels) are in `_data/i18n.yml`. A new research theme needs an entry in `_data/themes.yml`, a `.theme--<slug>` colour in `assets/css/components.css`, and two page files like `en/publications/theme/care/index.html` (they only contain front matter).
 

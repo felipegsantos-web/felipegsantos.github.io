@@ -3,15 +3,22 @@
 # Media items take outlet, role, date and link from media.yml through `ref`, and give their own text in both languages
 # (`text_en` / `text_es`), so the entry is entirely in the language of the page. The headline is not shown.
 # Publication items give their own `date` (YYYY-MM), `url`, `link` (the linked text) and `rest_*` (what follows it, inline HTML allowed).
+# Optional for those items: `lead_en` / `lead_es` (text before the link) and `link_en` / `link_es` (linked text per language, instead of `link`).
+# An item with no `type` has no badge label (used for the conference item, since neither label fits).
+- ref: isa-world-congress-2027
+  date: '2026-12'
+  url: https://www.isa-sociology.org/en/conferences/world-congress/gwangju-2027
+  lead_en: 'Two papers accepted for the '
+  lead_es: 'Dos ponencias aceptadas en el '
+  link_en: XXI ISA World Congress of Sociology
+  link_es: XXI Congreso Mundial de Sociología de la ISA
+  rest_en: ', Gwangju, South Korea, July 2027.'
+  rest_es: ', Gwangju, Corea del Sur, julio de 2027.'
 - type: media
-  ref: 2026-el-pais-2
-  text_en: Hyperactivity among right-wing groups in Spain around the PP and Vox ahead of the 29 November election.
-  text_es: La hiperactividad de los grupos de la derecha en torno al PP y Vox ante las elecciones del 29-N.
+  ref: 2026-la-septima
+  text_en: Far-right groups gearing up to influence a possible PP and Vox government.
+  text_es: Los grupos de ultraderecha que se preparan para influir en un posible gobierno de PP y Vox.
 - type: media
-  ref: 2026-the-world
-  text_en: Polls showing a PP and Vox coalition in Spain within reach.
-  text_es: Las encuestas que sitúan al alcance una coalición de PP y Vox.
-- type: media
-  ref: 2026-el-pais
-  text_en: What Orbán's fall means for the anti-abortion and anti-LGBTQ+ movement.
-  text_es: Lo que supone la caída de Orbán para el movimiento antiaborto y contra los derechos LGTBIQ+.
+  ref: 2026-eldiario-es
+  text_en: Ultraconservative groups such as HazteOir and NEOS preparing to influence the next government.
+  text_es: Grupos ultraconservadores como HazteOir y NEOS que se preparan para influir en el próximo gobierno.
