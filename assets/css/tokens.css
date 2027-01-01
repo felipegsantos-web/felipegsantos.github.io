@@ -22,19 +22,22 @@
   --size-m: clamp(2.375rem, 3.34vw, 3rem);
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #21163A;
-  --ink: #F4F1FA;
-  --muted: #B9B1CF;
-  --rule: #43356A;
-  --accent: #F9993D;
-  --open: #FDB863;
-  --quiet: #7768A0;
+/* Dark mode, on screens only: paper always gets the light colors */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #21163A;
+    --ink: #F4F1FA;
+    --muted: #B9B1CF;
+    --rule: #43356A;
+    --accent: #F9993D;
+    --open: #FDB863;
+    --quiet: #7768A0;
+  }
 }
 
 /* Visitors without JavaScript: head.html cannot set data-theme, so the system setting decides. Same values as above. */
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
     --bg: #21163A;

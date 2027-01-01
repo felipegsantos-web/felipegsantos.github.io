@@ -130,8 +130,9 @@ There is no contact form: the contact page shows the email address only.
 
 Design of January 2027. The name on the homepage and the drawing of each theme are set in dots. Everything else is quiet: one typeface, white or dark purple, thin lines between rows, no cards, boxes or labels in capitals.
 
-- Files: `assets/css/tokens.css` (fonts, colors, sizes of the large titles) and `assets/css/site.css` (everything else, by component; the rules for wide screens are at the end, from 761 and from 1181 px). `assets/js/site.js` has the language choice, light and dark, the menu on phones, the filters and the summaries.
+- Files: `assets/css/tokens.css` (fonts, colors, sizes of the large titles) and `assets/css/site.css` (everything else, by component; the rules for wide screens are at the end, from 761 and from 1181 px, and then those for high contrast and for paper). `assets/js/site.js` has the language choice, light and dark, the menu on phones, the filters and the summaries.
 - Without JavaScript every page can be read: summaries are open and the controls do not show. `head.html` sets `.js` on `<html>` before the first paint, so nothing jumps.
+- Lengths are in rem and the breakpoints in em (1 is 16 px), so the page follows the text size chosen in the browser. Lines of up to 3 px stay in px.
 - Colors: `--ink` text, `--muted` secondary text, `--accent` orange for highlighted people and for the line under links, `--open` for words that open something and for links under the pointer, `--quiet` for the thin line under titles that are links, `--button` with dark text in both modes. Orange is never text. After changing a color run `python3 scripts/check_contrast.py`.
 - Light/dark: system preference or the header toggle; the choice is stored in `localStorage` (`site-theme`).
 - Language: the `site_lang` cookie (365 days) set by the language toggle; the root router uses it.
