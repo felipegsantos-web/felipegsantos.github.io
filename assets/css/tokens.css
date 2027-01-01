@@ -15,11 +15,11 @@
   --button: #FDB863;
   --button-text: #21163A;
 
-  --pad: 24px;               /* side margin; from 900 px, see site.css */
-  --size-xl: clamp(53px, 8.13vw, 117px);
-  --size-book: clamp(50px, 7.57vw, 109px);
-  --size-l: clamp(52px, 5.5vw, 79px);
-  --size-m: clamp(38px, 3.34vw, 48px);
+  --pad: 1.5rem;               /* side margin; from 900 px, see site.css */
+  --size-xl: clamp(3.3125rem, 8.13vw, 7.3125rem);
+  --size-book: clamp(3.125rem, 7.57vw, 6.8125rem);
+  --size-l: clamp(3.25rem, 5.5vw, 4.9375rem);
+  --size-m: clamp(2.375rem, 3.34vw, 3rem);
 }
 
 :root[data-theme='dark'] {

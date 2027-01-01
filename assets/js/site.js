@@ -63,7 +63,7 @@
         menu.focus();
       }
     });
-    matchMedia('(min-width: 761px)').addEventListener('change', () => setMenu(false));
+    matchMedia('(min-width: 47.5625em)').addEventListener('change', () => setMenu(false));
   }
 
   /* ---------- folded texts: summaries, and the full endorsements of the book ---------- */
