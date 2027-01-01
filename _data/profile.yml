@@ -14,10 +14,10 @@ position_es: Investigador Ramón y Cajal
 email: fsantos@poli.uned.es
 orcid: 0000-0001-7006-2088
 twitter: "@feligsantos"
-# Homepage photo (4:5, 400 px wide) and the 1200x630 image for og:image.
-image: /images/felipe-g-santos-400.webp
-image_width: 400
-image_height: 500
+# Homepage photo (30:37, twice the largest size on screen) and the 1200x630 image for og:image.
+image: /images/felipe-g-santos-600.webp
+image_width: 600
+image_height: 740
 og_image: /images/felipe-g-santos-og.jpg
 og_image_width: 1200
 og_image_height: 630
@@ -56,11 +56,11 @@ meta_description_es: >-
 # Homepage, in this order: posts, lead sentence (the largest text under the name), text, current project. Inline HTML allowed.
 home_posts_en: >-
   I am a political sociologist, Ramón y Cajal Fellow at the Department of Political Science and Administration at
-  <a href="https://www.uned.es/" target="_blank" rel="noopener" class="inline-link">UNED</a> and Research Fellow at the
+  <a href="https://www.uned.es/" target="_blank" rel="noopener">UNED</a> and Research Fellow at the
   Department of Sociology and Criminology at City St George's, University of London.
 home_posts_es: >-
   Soy sociólogo político, investigador Ramón y Cajal en el Departamento de Ciencia Política y de la Administración de la
-  <a href="https://www.uned.es/" target="_blank" rel="noopener" class="inline-link">UNED</a> e investigador en el
+  <a href="https://www.uned.es/" target="_blank" rel="noopener">UNED</a> e investigador en el
   Departamento de Sociología y Criminología de City St George's, University of London.
 home_lead_en: I study how citizens make democracies last or contribute to their erosion.
 home_lead_es: Investigo cómo la ciudadanía hace que las democracias perduren o contribuye a su erosión.
@@ -75,10 +75,10 @@ home_text_es: >-
   investigación cualitativa para estudiar cómo la idea que cada persona tiene de la democracia condiciona su participación
   política, electoral y no electoral, y cómo participar en política cambia esa idea.
 home_project_en: >-
-  At City St George's, I work on <a href="https://www.interfaced.eu/" target="_blank" rel="noopener" class="inline-link">INTERFACED</a>,
+  At City St George's, I work on <a href="https://www.interfaced.eu/" target="_blank" rel="noopener">INTERFACED</a>,
   a project funded by Horizon Europe.
 home_project_es: >-
-  En City St George's trabajo en <a href="https://www.interfaced.eu/" target="_blank" rel="noopener" class="inline-link">INTERFACED</a>,
+  En City St George's trabajo en <a href="https://www.interfaced.eu/" target="_blank" rel="noopener">INTERFACED</a>,
   un proyecto financiado por Horizon Europe.
 # First sentence of the Research page.
 research_intro_en: >-

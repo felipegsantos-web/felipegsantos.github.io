@@ -17,7 +17,7 @@ Also published as: {{ profile.name_variants | join: ", " }}.
 
 ## Main pages (English)
 
-- [Home]({{ site.url }}/en/): Introduction, research themes and recent news
+- [Home]({{ site.url }}/en/): Introduction, research themes and the book
 {%- for item in I.nav %}
 - [{{ item.label.en }}]({{ site.url }}{{ item.url.en }}): {{ item.description.en }}
 {%- endfor %}
@@ -41,7 +41,7 @@ Also published as: {{ profile.name_variants | join: ", " }}.
 {%- assign title = pub.title | strip_html | strip -%}
 {%- capture venue_line -%}
 {%- case pub.type -%}
-{%- when "article", "profile" -%}{{ pub.venue | strip_html }}{% if pub.volume %}, {{ pub.volume }}{% if pub.issue %}({{ pub.issue }}){% endif %}{% if pub.pages %}, {{ pub.pages }}{% endif %}{% else %}, {{ I.online_first[L] }}{% endif %}.
+{%- when "article" -%}{{ pub.venue | strip_html }}{% if pub.volume %}, {{ pub.volume }}{% if pub.issue %}({{ pub.issue }}){% endif %}{% if pub.pages %}, {{ pub.pages }}{% endif %}{% else %}, {{ I.online_first[L] }}{% endif %}.
 {%- when "chapter", "encyclopedia_entry" -%}In {{ pub.book_title | strip_html }}, {{ pub.publisher }}{% if pub.pages %}, pp. {{ pub.pages }}{% endif %}.
 {%- else -%}{{ pub.venue | strip_html }}.
 {%- endcase -%}
@@ -53,7 +53,7 @@ Also published as: {{ profile.name_variants | join: ", " }}.
 {%- endfor %}
 ## Páginas principales (español)
 
-- [Inicio]({{ site.url }}/es/): Presentación, temas de investigación y novedades
+- [Inicio]({{ site.url }}/es/): Presentación, temas de investigación y el libro
 {%- for item in I.nav %}
 - [{{ item.label.es }}]({{ site.url }}{{ item.url.es }}): {{ item.description.es }}
 {%- endfor %}

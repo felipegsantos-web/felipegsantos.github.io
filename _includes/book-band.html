@@ -1,0 +1,24 @@
+{%- comment -%}The book on the homepage. Text: _data/book.yml (highlight, cover, labels) and the entry of the book in publications.yml.{%- endcomment -%}
+{%- include vars.html -%}
+{%- assign b = site.data.book -%}
+{%- assign pub = site.data.publications | where: "id", "2024-social-movements-that-care" | first -%}
+{%- assign pubs_nav = I.nav | where: "key", "publications" | first -%}
+{%- capture book_url %}{{ pubs_nav.url[L] }}{{ pub.page }}/{% endcapture -%}
+{%- assign k_alt = "alt_" | append: L -%}{%- assign k_sentence = "sentence_" | append: L -%}
+{%- assign title_lang = "" -%}{%- if pub.lang != L %}{% capture title_lang %} lang="{{ pub.lang }}"{% endcapture %}{% endif -%}
+{%- assign endorsement = b.endorsements | where: "who", b.highlight.quote.who | first -%}
+{%- assign posts = endorsement.role | split: ", " -%}
+<section class="book-band" aria-labelledby="book-heading">
+  <a href="{{ book_url }}" tabindex="-1" aria-hidden="true" data-goatcounter-click="book-home"><img src="{{ rel }}{{ b.cover.file | remove_first: '/' }}" width="{{ b.cover.width }}" height="{{ b.cover.height }}" alt="{{ b.cover[k_alt] }}" loading="lazy"></a>
+  <div>
+    <h2 id="book-heading"{{ title_lang }}>{{ pub.title | split: ": " | first }}</h2>
+    <p class="subtitle"{{ title_lang }}>{{ b.subtitle }}</p>
+    <div class="book-band__columns">
+      <div>
+        <p class="book-band__text">{{ b.highlight[k_sentence] }}</p>
+        <p><a class="button" href="{{ book_url }}" data-goatcounter-click="book-home">{{ I.book_page_label[L] }}</a></p>
+      </div>
+      <figure><q lang="en">{{ b.highlight.quote.text }}</q><figcaption lang="en"><span>{{ endorsement.who }}</span>{% for p in posts %}, <span>{{ p }}</span>{% endfor %}</figcaption></figure>
+    </div>
+  </div>
+</section>

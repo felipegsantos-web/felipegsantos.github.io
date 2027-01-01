@@ -1,0 +1,9 @@
+{%- include vars.html -%}
+{%- assign k_bio = "short_bio_" | append: L %}
+<main class="page-contact" id="main-content">
+  <div class="page-head"><h1 class="page-title">{{ page.heading }}</h1><p class="intro">{{ page.intro }}</p></div>
+  <p class="email-large"><a href="mailto:{{ profile.email }}" data-goatcounter-click="email">{{ profile.email }}</a></p>
+  <p class="profile-links">{% for p in profile.profiles %}{% if p.id != "email" %}<a href="{{ p.url }}" target="_blank" rel="noopener" data-goatcounter-click="profile-{{ p.id }}">{{ p.label }}</a>{% endif %}{% endfor %}</p>
+  {% include for-media.html %}
+  <section class="for-media short-bio" aria-labelledby="short-bio-heading"><h2 class="title-m" id="short-bio-heading">{{ I.short_bio_heading[L] }}</h2><p>{{ profile[k_bio] }}</p></section>
+</main>

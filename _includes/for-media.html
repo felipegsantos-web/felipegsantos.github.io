@@ -1,0 +1,8 @@
+{%- comment -%}The lines for journalists: languages, the email when `email=true` (Media page; on Contact it is already above), and topics.{%- endcomment -%}
+{%- include vars.html -%}
+{%- assign k_languages = "media_languages_" | append: L -%}{%- assign k_topics = "media_topics_" | append: L -%}
+<section class="for-media" aria-labelledby="for-media-heading">
+  <h2 class="title-m" id="for-media-heading">{{ I.for_media_heading[L] }}</h2>
+  <div><p>{{ profile[k_languages] }}</p>{% if include.email %}<p><a href="mailto:{{ profile.email }}" data-goatcounter-click="email">{{ profile.email }}</a></p>{% endif %}</div>
+  <ul>{% for topic in profile[k_topics] %}<li>{{ topic }}</li>{% endfor %}</ul>
+</section>

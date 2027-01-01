@@ -25,8 +25,8 @@ def plain(html):
 
 
 def subject(w):
-    """The venue line, as _includes/pub-card.html builds it for the English page."""
-    if w["type"] in ("article", "profile"):
+    """The venue line, as _includes/work.html builds it for the English page."""
+    if w["type"] == "article":
         if "volume" not in w:
             return f"{w['venue']}, online first."
         issue = f"({w['issue']})" if "issue" in w else ""

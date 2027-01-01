@@ -1,0 +1,13 @@
+{%- comment -%}One choice at a time: a type or a theme. On phones the themes are a menu. Without JavaScript the filters do not show (site.css).{%- endcomment -%}
+{%- include vars.html -%}
+{%- assign k_name = "name_" | append: L -%}
+<div class="filter" role="group" aria-label="{{ I.filter_pubs_label[L] }}">
+  <span class="filter__label" aria-hidden="true">{{ I.filter_type_label[L] }}</span>
+  <div><button type="button" data-filter="all" aria-pressed="true">{{ I.filter_all[L] }}</button><button type="button" data-filter="book" aria-pressed="false">{{ I.filter_books[L] }}</button><button type="button" data-filter="article" aria-pressed="false">{{ I.filter_articles[L] }}</button><button type="button" data-filter="chapter" aria-pressed="false">{{ I.filter_chapters[L] }}</button></div>
+</div>
+<div class="filter filter--theme" role="group" aria-label="{{ I.research_heading[L] }}">
+  <span class="filter__label" aria-hidden="true">{{ I.filter_theme_label[L] }}</span>
+  <div>{% for t in site.data.themes %}<button type="button" data-filter="{{ t.slug }}" aria-pressed="false">{{ t[k_name] }}</button>{% endfor %}</div>
+</div>
+<div class="filter-select"><select aria-label="{{ I.research_heading[L] }}"><option value="all">{{ I.research_heading[L] }}</option>{% for t in site.data.themes %}<option value="{{ t.slug }}">{{ t[k_name] }}</option>{% endfor %}</select></div>
+<p class="sr-only filter-count" role="status" data-one="{{ I.publication_count.one[L] }}" data-other="{{ I.publication_count.other[L] }}"></p>

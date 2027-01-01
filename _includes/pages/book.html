@@ -1,0 +1,49 @@
+{%- include vars.html -%}
+{%- assign b = site.data.book -%}
+{%- assign pub = site.data.publications | where: "id", page.work | first -%}
+{%- assign pubs_nav = I.nav | where: "key", "publications" | first -%}
+{%- assign k_about = "about_" | append: L -%}{%- assign k_publisher = "publisher_" | append: L -%}{%- assign k_alt = "alt_" | append: L -%}
+{%- assign title_lang = "" -%}{%- if pub.lang != L %}{% capture title_lang %} lang="{{ pub.lang }}"{% endcapture %}{% endif -%}
+{%- assign quote_lang = "" -%}{%- if L != "en" %}{% assign quote_lang = ' lang="en"' %}{% endif -%}
+{%- assign label_lang = "" -%}{%- if L != "en" %}{% capture label_lang %} lang="{{ L }}"{% endcapture %}{% endif %}
+<main class="page-book" id="main-content">
+  <a class="back-link" href="{{ pubs_nav.url[L] }}">{{ I.publications_heading[L] }}</a>
+  <section class="book-head">
+    <img src="{{ rel }}{{ b.cover.file | remove_first: '/' }}" width="{{ b.cover.width }}" height="{{ b.cover.height }}" alt="{{ b.cover[k_alt] }}">
+    <div>
+      <h1{{ title_lang }}>{{ pub.title | split: ": " | first }}</h1>
+      <p class="subtitle"{{ title_lang }}>{{ b.subtitle }}</p>
+      <dl>
+        <dt>{{ b.labels.author[L] }}</dt><dd>{{ profile.name }}</dd>
+        <dt>{{ b.labels.publisher[L] }}</dt><dd>{{ b[k_publisher] }}</dd>
+        <dt>{{ b.labels.print[L] }}</dt><dd>{{ pub.isbn_print }}</dd>
+        <dt>{{ b.labels.ebook[L] }}</dt><dd>{{ pub.isbn_ebook }}</dd>
+        <dt>DOI</dt><dd>{{ pub.doi | replace: "/", "/<wbr>" }}</dd>
+      </dl>
+      <p class="button-row"><a class="button" href="{{ b.publisher_url }}" target="_blank" rel="noopener" data-goatcounter-click="publication-{{ pub.id }}">{{ b.labels.publisher_page[L] }}</a> <a class="button" href="{{ pub.pdf }}" download data-goatcounter-click="pdf-{{ pub.id }}">{{ I.download_pdf[L] }}</a></p>
+    </div>
+  </section>
+  <div class="book-body">
+    <section id="about" aria-labelledby="about-heading">
+      <h2 class="title-m" id="about-heading">{{ b.labels.about[L] }}</h2>
+      <div>{% for paragraph in b[k_about] %}<p>{{ paragraph }}</p>{% endfor %}</div>
+    </section>
+    <section id="contents" aria-labelledby="contents-heading">
+      <h2 class="title-m" id="contents-heading">{{ b.labels.contents[L] }}</h2>
+      <ol{{ quote_lang }}>{% for chapter in b.contents %}<li>{{ chapter }}</li>{% endfor %}</ol>
+    </section>
+    <section id="endorsements" aria-labelledby="endorsements-heading">
+      <h2 class="title-m" id="endorsements-heading">{{ b.labels.endorsements[L] }}</h2>
+      <div>
+        {%- for e in b.endorsements %}
+        <blockquote{{ quote_lang }}>
+          <p class="pull-quote">"{{ e.quote }}"</p>
+          <footer><b>{{ e.who }}</b>, {{ e.role }}{% if e.role_extra_html %}, {{ e.role_extra_html }}{% endif %}</footer>
+          <button class="toggle" type="button"{{ label_lang }} aria-expanded="false" aria-controls="endorsement-{{ forloop.index }}" aria-label="{{ b.labels.full_text[L] }}: {{ e.who }}">{{ b.labels.full_text[L] }}</button>
+          <p class="fold" id="endorsement-{{ forloop.index }}">{{ e.text }}</p>
+        </blockquote>
+        {%- endfor %}
+      </div>
+    </section>
+  </div>
+</main>

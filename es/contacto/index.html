@@ -4,24 +4,7 @@ lang: es
 ref: contact
 title: "Contacto · Felipe G. Santos"
 description: "Contacta con Felipe G. Santos, investigador Ramón y Cajal en la UNED e investigador en City St George's, University of London."
+heading: "Contacto"
+intro: "Escríbeme si eres periodista, investigador/a o estudiante."
 ---
-{% include vars.html %}
-<main id="main-content">
-  <div class="container">
-    <div class="page-header">
-      <h1 class="page-title">Contacto</h1>
-      <p class="page-intro">Escríbeme si eres periodista, investigador/a o estudiante.</p>
-    </div>
-    <p class="contact-email"><a href="mailto:{{ profile.email }}" class="contact-email-link" data-goatcounter-click="email">{{ profile.email }}</a></p>
-    <section class="contact-media" aria-labelledby="contact-media-h">
-      <h2 class="contact-media__heading" id="contact-media-h">Para medios</h2>
-      <p class="contact-media__languages">{{ profile.media_languages_es }}</p>
-      <ul class="contact-media__topics">
-        {%- for topic in profile.media_topics_es %}
-        <li>{{ topic }}</li>
-        {%- endfor %}
-      </ul>
-    </section>
-  </div>
-  <div class="pb-sp16"></div>
-</main>
+{% include pages/contact.html %}

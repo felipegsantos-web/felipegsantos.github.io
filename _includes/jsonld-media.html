@@ -1,6 +1,6 @@
 {%- comment -%}
   ItemList of every piece in media.yml, in file order (newest first). Type: oped -> OpinionNewsArticle, guest -> PodcastEpisode, quoted -> NewsArticle (radio pieces with a web page are NewsArticle too). `schema_type` in media.yml overrides it; `VideoObject` uses name / uploadDate instead of headline / datePublished.
-  The outlet is the publisher. Op-eds name Felipe (a reference to the Person) and the co-authors in `with` as authors; quoted pieces and guest appearances `mention` Felipe.
+  The outlet is the publisher. Op-eds name their `authors` in the printed order, with Felipe as a reference to the Person, or only him when there is no list; quoted pieces and guest appearances `mention` Felipe.
 {%- endcomment -%}
 {%- include vars.html -%}
 {%- assign person_id = site.url | append: "/#person" -%}
@@ -15,7 +15,8 @@
   {%- if ld_type == "VideoObject" -%}{%- assign k_title = "name" -%}{%- assign k_date = "uploadDate" -%}{%- else -%}{%- assign k_title = "headline" -%}{%- assign k_date = "datePublished" -%}{%- endif -%}
   {"@type": "ListItem", "position": {{ forloop.index }}, "item": {"@type": "{{ ld_type }}", "{{ k_title }}": {{ m.headline | jsonify }}, "url": {{ m.url | jsonify }}, "{{ k_date }}": {{ m.date | jsonify }}, "inLanguage": {{ m.language | jsonify }}, "publisher": {"@type": "Organization", "name": {{ m.outlet | jsonify }}}
   {%- if m.role == "oped" -%}
-    , "author": [{"@id": {{ person_id | jsonify }}}{% for w in m.with %}, {"@type": "Person", "name": {{ w | jsonify }}}{% endfor %}]
+    {%- assign byline = m.authors | default: profile.name | join: "|" | split: "|" -%}
+    , "author": [{% for a in byline %}{% if a == profile.name %}{"@id": {{ person_id | jsonify }}}{% else %}{"@type": "Person", "name": {{ a | jsonify }}}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}]
   {%- else -%}
     , "mentions": {"@id": {{ person_id | jsonify }}}
   {%- endif -%}

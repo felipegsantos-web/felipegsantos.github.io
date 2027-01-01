@@ -1,16 +1,9 @@
 {%- include vars.html -%}
-<footer class="site-footer" role="contentinfo">
-  <div class="container">
-    <div class="footer-brand">
-      <div class="footer-brand__info">
-        <p class="footer-brand__name">{{ profile.name }}</p>
-        {%- assign current_posts = profile.posts | where: "status", "current" %}
-        {%- capture joiner %} {{ I.footer_joiner[L] }} {% endcapture %}
-        <p class="footer-brand__role">{{ I.footer_role[L] }} · {{ current_posts | map: "institution_short" | join: joiner }}</p>
-      </div>
-      <ul class="footer-social" role="list" aria-label="{{ I.profiles_label[L] }}">
-        {%- include profile-icons.html %}
-      </ul>
-    </div>
-  </div>
+{%- assign current_posts = profile.posts | where: "status", "current" -%}
+{%- capture joiner %} {{ I.footer_joiner[L] }} {% endcapture %}
+<footer class="site-footer">
+  <div><b>{{ profile.name }}</b><p>{{ I.footer_role[L] }}</p><p>{{ current_posts | map: "institution_short" | join: joiner }}</p></div>
+  <ul class="profile-icons" role="list" aria-label="{{ I.profiles_label[L] }}">
+    {%- include profile-icons.html %}
+  </ul>
 </footer>

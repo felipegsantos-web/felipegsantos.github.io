@@ -1,0 +1,69 @@
+{%- comment -%}
+  One publication (`pub`): year, title, authors, venue; its type, PDF, DOI and the button that opens the summary. Used by the full list and the theme pages.
+  `previous` is the year of the row above: the year shows once and stays in every row for screen readers.
+  A chapter with `version_of` is hidden until the Chapters filter is used, because it is also a line under its article. On a theme page (`theme`) it is only that line, which takes its `#pub-` anchor.
+{%- endcomment -%}
+{%- include vars.html -%}
+{%- assign group = I.pub_type_group[pub.type] -%}
+{%- assign k_summary = "summary_" | append: L -%}{%- assign k_list = "summary_list_" | append: L -%}{%- assign k_why = "why_" | append: L -%}
+{%- assign venue = pub.venue -%}
+{%- if L == "es" and pub.venue_es %}{% assign venue = pub.venue_es %}{% endif -%}
+{%- comment -%}`lang` marks the title, and the journal or publisher, where they are not in the language of the page. A `venue_es` is already in the page's language.{%- endcomment -%}
+{%- assign title_lang = "" -%}{%- if pub.lang != L %}{% capture title_lang %} lang="{{ pub.lang }}"{% endcapture %}{% endif -%}
+{%- assign venue_lang = title_lang -%}{%- if pub.venue_es %}{% assign venue_lang = "" %}{% endif -%}
+{%- assign edited = false -%}{%- if pub.type == "edited_volume" %}{% assign edited = true %}{% endif -%}
+{%- assign plain_title = pub.title | strip_html -%}
+{%- capture sr_title %}<span class="sr-only"{{ title_lang }}>: {{ plain_title }}</span>{% endcapture -%}
+{%- assign chapter = site.data.publications | where: "version_of", pub.id | first %}
+<article class="work" id="pub-{{ pub.id }}" data-group="{{ group }}" data-themes="{{ pub.themes | join: ' ' }}"{% if pub.version_of %} data-only="{{ group }}" hidden{% endif %}>
+  <p class="year{% if include.previous == pub.year %} is-repeated{% endif %}">{{ pub.year }}</p>
+  <div class="row-main">
+    <h3 class="row-title"{{ title_lang }}>{% if pub.url != "" %}<a href="{{ pub.url }}" target="_blank" rel="noopener" data-goatcounter-click="publication-{{ pub.id }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+    <p class="work__authors">{% include authors.html names=pub.authors edited=edited %}</p>
+    {%- if pub.type == "article" %}
+    {%- comment -%}Journal, volume(issue), pages: "Journal, 32(8), 1958-1985." Without a volume the article is online first.{%- endcomment -%}
+    {%- capture issue_part %}{% if pub.issue %}({{ pub.issue }}){% endif %}{% endcapture -%}
+    {%- capture volume_part %}{% if pub.volume %}, {{ pub.volume }}{{ issue_part }}{% if pub.pages %}, {{ pub.pages }}{% endif %}{% else %}, {{ I.online_first[L] }}{% endif %}{% endcapture %}
+    <p class="work__venue"><em{{ venue_lang }}>{{ venue }}</em>{{ volume_part }}.</p>
+    {%- else %}
+    <p class="work__venue"{{ venue_lang }}>{{ venue }}</p>
+    {%- endif %}
+    {%- if chapter %}
+    {%- capture sr_book %}<span class="sr-only"{% if chapter.lang != L %} lang="{{ chapter.lang }}"{% endif %}>: {{ chapter.book_title }}</span>{% endcapture %}
+    <p class="work__version"{% if include.theme %} id="pub-{{ chapter.id }}"{% endif %}>{{ I.also_chapter[L] }} <em{% if chapter.lang != L %} lang="{{ chapter.lang }}"{% endif %}>{{ chapter.book_title }}</em> ({{ chapter.publisher }}, {{ chapter.year }}): <a href="{{ chapter.pdf }}" download data-goatcounter-click="pdf-{{ chapter.id }}">{{ I.pdf_label[L] }}{{ sr_book }}</a>, <a href="https://doi.org/{{ chapter.doi }}" target="_blank" rel="noopener" data-goatcounter-click="publication-{{ chapter.id }}">DOI{{ sr_book }}</a></p>
+    {%- endif %}
+    {%- if pub.version_of %}
+    {%- assign article = site.data.publications | where: "id", pub.version_of | first %}
+    <p class="work__version">{{ I.version_of.before[L] }}<a href="#pub-{{ article.id }}">{{ I.version_of.link[L] }} <em{% if article.lang != L %} lang="{{ article.lang }}"{% endif %}>{{ article.venue }}</em> ({{ article.year }})</a>.</p>
+    {%- endif %}
+  </div>
+  <div class="work__links">
+    <p class="work__type">{{ I.pub_type_name[pub.type][L] | default: I.pub_type_label[group][L] }}</p>
+    {%- if pub.pdf %}
+    <a href="{{ pub.pdf }}" download data-goatcounter-click="pdf-{{ pub.id }}">{{ I.pdf_label[L] }}{{ sr_title }}</a>
+    {%- elsif pub.oa_url %}
+    <a href="{{ pub.oa_url }}" target="_blank" rel="noopener" data-goatcounter-click="open-access-{{ pub.id }}">{{ I.open_access_label[L] }}{{ sr_title }}</a>
+    {%- endif %}
+    {%- if pub.doi %}
+    <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener" data-goatcounter-click="publication-{{ pub.id }}">DOI{{ sr_title }}</a>
+    {%- endif %}
+    {%- if pub.page %}
+    {%- assign pubs_nav = I.nav | where: "key", "publications" | first %}
+    <a href="{{ pubs_nav.url[L] }}{{ pub.page }}/">{{ I.book_page_label[L] }}</a>
+    {%- endif %}
+    {%- if pub[k_summary] and pub.version_of == nil %}
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="summary-{{ pub.id }}" aria-label="{{ I.summary_label[L] }}: {{ plain_title | escape }}">{{ I.summary_label[L] }}</button>
+    {%- endif %}
+  </div>
+  {%- if pub[k_summary] and pub.version_of == nil %}
+  <div class="summary fold" id="summary-{{ pub.id }}">
+    <p>{{ pub[k_summary] }}</p>
+    {%- if pub[k_list] %}
+    <ul>{% for item in pub[k_list] %}<li>{{ item }}</li>{% endfor %}</ul>
+    {%- endif %}
+    {%- if pub[k_why] and pub[k_why] != "" %}
+    <p class="summary__why"><b>{{ I.why_it_matters[L] }}</b> {{ pub[k_why] }}</p>
+    {%- endif %}
+  </div>
+  {%- endif %}
+</article>

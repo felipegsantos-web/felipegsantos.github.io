@@ -5,53 +5,9 @@ ref: cv
 title: "CV · Felipe G. Santos"
 description: "Academic curriculum vitae of Felipe G. Santos, Ramón y Cajal Fellow at UNED, Spain, and Research Fellow at City St George's, University of London."
 jsonld: person
+heading: "Curriculum vitae"
+sections_label: "CV sections"
+publications_text: "For a full list of publications (books, journal articles and book chapters), please visit the"
+publications_link: "Publications page"
 ---
-{% include vars.html %}
-{% assign position_key = "position_" | append: L %}{% assign scholar = profile.profiles | where: "id", "scholar" | first %}{% assign orcid = profile.profiles | where: "id", "orcid" | first %}
-<main id="main-content">
-  <div class="container">
-    <div class="page-header cv-page-header">
-      <h1 class="page-title">Curriculum Vitae</h1>
-      <a href="{{ rel }}documents/CV.pdf" class="btn btn--primary cv-download-btn mt-sp3" download data-goatcounter-click="cv-download">
-        {% include icon.html name="download" %}
-        Download PDF
-      </a>
-    </div>
-    <div class="cv-layout">
-      <nav class="cv-sidebar" aria-label="CV sections">
-        <ul class="cv-sidebar__list">
-          {%- include cv-nav-items.html publications_label="Publications" %}
-        </ul>
-      </nav>
-      <nav class="cv-jump" aria-label="CV sections">
-        <details class="cv-jump__details">
-          <summary class="cv-jump__summary">{{ I.jump_to_section[L] }}</summary>
-          <ul class="cv-sidebar__list">
-            {%- include cv-nav-items.html publications_label="Publications" %}
-          </ul>
-        </details>
-      </nav>
-      <div class="cv-body">
-        <div class="cv-contact-card">
-          <div>
-            <p class="cv-contact__name">{{ profile.name }}</p>
-            <p class="cv-contact__role">{{ profile[position_key] }}</p>
-          </div>
-          <div class="cv-contact__links">
-            <a href="mailto:{{ profile.email }}" class="cv-contact__link" data-goatcounter-click="email">{% include icon.html name="email" %} {{ profile.email }}</a>
-            <a href="{{ scholar.url }}" target="_blank" rel="noopener" class="cv-contact__link">{% include icon.html name="scholar" %} {{ scholar.label }}</a>
-            <a href="{{ orcid.url }}" target="_blank" rel="noopener" class="cv-contact__link">{% include icon.html name="orcid" %} {{ profile.orcid }}</a>
-          </div>
-        </div>
-        {% include cv-sections.html %}
-        <section id="publications" class="cv-section">
-          <h2 class="cv-section__heading">Publications</h2>
-          <p class="cv-pointer">
-            For a full list of publications (books, journal articles and book chapters), please visit the
-            <a href="/en/publications/" class="inline-link">Publications page</a>.
-          </p>
-        </section>
-      </div>
-    </div>
-  </div>
-</main>
+{% include pages/cv.html %}

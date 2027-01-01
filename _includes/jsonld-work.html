@@ -1,6 +1,6 @@
 {%- comment -%}
   One publication (`pub`) as its own JSON-LD block. Authors keep the order of publications.yml; Felipe is a reference to the Person defined on the profile pages.
-  Type: article and profile -> ScholarlyArticle; book and edited volume -> Book; chapters and encyclopaedia entries -> Chapter.
+  Type: article -> ScholarlyArticle; book and edited volume -> Book; chapters and encyclopaedia entries -> Chapter.
   `editor` replaces `author` for the edited volume. `isbn_print` is the ISBN of the work (books) or of the book that contains it (chapters: inside `isPartOf`).
 {%- endcomment -%}
 {%- include vars.html -%}
@@ -8,7 +8,7 @@
 {%- assign k_summary = "summary_" | append: L -%}
 {%- case pub.type -%}
   {%- when "book", "edited_volume" -%}{%- assign ld_type = "Book" -%}
-  {%- when "article", "profile" -%}{%- assign ld_type = "ScholarlyArticle" -%}
+  {%- when "article" -%}{%- assign ld_type = "ScholarlyArticle" -%}
   {%- else -%}{%- assign ld_type = "Chapter" -%}
 {%- endcase -%}
 {%- if pub.type == "edited_volume" %}{% assign k_people = "editor" %}{% else %}{% assign k_people = "author" %}{% endif -%}
@@ -20,7 +20,7 @@
 {%- endfor -%}
 ], "datePublished": {{ pub.year | append: "" | jsonify }}
 {%- case pub.type -%}
-  {%- when "article", "profile" -%}
+  {%- when "article" -%}
     {%- capture periodical %}{"@type": "Periodical", "name": {{ pub.venue | strip_html | jsonify }}}{% endcapture -%}
     {%- if pub.volume -%}
       {%- capture volume %}{"@type": "PublicationVolume", "volumeNumber": {{ pub.volume | append: "" | jsonify }}, "isPartOf": {{ periodical }}}{% endcapture -%}

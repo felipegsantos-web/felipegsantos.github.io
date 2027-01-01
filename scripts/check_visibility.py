@@ -27,7 +27,7 @@ def visible_hits(path, variants):
         text = " ".join(node.split())
         for v in variants:
             if v in text:
-                in_authors = node.find_parent(class_="pub-entry__authors") is not None
+                in_authors = node.find_parent(class_="work__authors") is not None
                 hits.append((v, in_authors, text[:90]))
     return hits
 
