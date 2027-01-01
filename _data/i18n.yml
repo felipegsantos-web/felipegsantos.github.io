@@ -30,10 +30,13 @@ menu_open_label:
 menu_close_label:
   en: Close menu
   es: Cerrar menú
-# Footer line under the name: "%role% · %institution%" (the institution is the current post in profile.yml).
+# Footer line under the name: `footer_role`, then the `institution_short` of the current posts in profile.yml joined with `footer_joiner`.
 footer_role:
   en: Political Sociologist
   es: Sociólogo político
+footer_joiner:
+  en: "&amp;"
+  es: y
 profiles_label:
   en: Academic profiles
   es: Perfiles académicos
@@ -178,10 +181,6 @@ news_heading:
 research_heading:
   en: Research themes
   es: Temas de investigación
-# Homepage sentence about the current post, filled from profile.yml (posts) and projects.yml.
-current_post_sentence:
-  en: "I am a %role% in the %department% at %institution%, working on %project%."
-  es: "Soy %role% en el %department% de %institution%, y trabajo en el proyecto %project%."
 # Research page and CV
 projects_current:
   en: Current

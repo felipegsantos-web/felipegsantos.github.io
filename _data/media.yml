@@ -189,6 +189,17 @@
   summary_en: Far-right educational institutions in Hungary, France and Spain.
   summary_es: Las instituciones educativas de la ultraderecha en Hungría, Francia y España.
   url: https://www.chathamhouse.org/2021/10/undercurrents-europes-far-right-educational-institutions
+- id: 2020-agenda-publica
+  outlet: Agenda Pública
+  date: '2020-06-15'
+  role: oped
+  headline: ¿Volveremos a las calles? Disposición a protestar durante la pandemia
+  language: es
+  with:
+  - Olga Onuch
+  summary_en: Willingness to protest during the pandemic in Argentina and Ukraine.
+  summary_es: La disposición a protestar durante la pandemia en Argentina y Ucrania.
+  url: https://agendapublica.es/noticia/16967/volveremos-calles-disposicion-protestar-durante-pandemia
 - id: 2020-the-guardian
   outlet: The Guardian
   date: '2020-04-20'
@@ -203,14 +214,3 @@
   summary_en: The new forms of nonviolent action that emerged during the pandemic.
   summary_es: Las nuevas formas de acción no violenta surgidas durante la pandemia.
   url: https://www.theguardian.com/commentisfree/2020/apr/20/the-global-pandemic-has-spawned-new-forms-of-activism-and-theyre-flourishing
-- id: 2020-agenda-publica
-  outlet: Agenda Pública
-  date: '2020-06-15'
-  role: oped
-  headline: ¿Volveremos a las calles? Disposición a protestar durante la pandemia
-  language: es
-  with:
-  - Olga Onuch
-  summary_en: Willingness to protest during the pandemic in Argentina and Ukraine.
-  summary_es: La disposición a protestar durante la pandemia en Argentina y Ucrania.
-  url: https://agendapublica.es/noticia/16967/volveremos-calles-disposicion-protestar-durante-pandemia

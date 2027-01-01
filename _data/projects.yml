@@ -1,16 +1,30 @@
-# Projects (research page and CV "Grants and projects"). In the order shown: current first, then past, newest first.
-# `status`: current | past. Shown on the research page: name, tag (`tag_*`), years, official title, description.
-# Shown on the CV: name, tag, years and title (no description). No roles, host institutions, grant numbers or outputs.
-# The funder appears only in the tag, never in the description. Official titles keep their original spelling.
+# Projects (Research page and CV "Grants and projects"). In the order shown: current first, then past, newest first.
+# `status`: current | past.
+# Research page, current: name, years, official title, description, funder (from `tag_*`), coordination, partners, button to `url`.
+# Research page, past: name, years, official title, `tag_*`, link to `url`; the description opens with the Summary button.
+# CV: name, years, title and tag. No roles or grant numbers. Official titles keep their original spelling.
+# `url` is the project website. `url_label: report` is for a project without one: the link goes to a report and says so (i18n.yml).
 projects:
 - id: interfaced
   name: INTERFACED
   status: current
-  years: 2025-2028
+  years: 2025-2027
   tag_en: Funded by Horizon Europe
   tag_es: Financiado por Horizon Europe
   title: "Interfaces for Democratic Participation: Deliberation, Mobilization, and Contestation Since the Onset of the Covid-19 Pandemic"
   url: https://www.interfaced.eu/
+  coordination: Dan Mercea, City St George's, University of London
+  partners:
+    - Babeș-Bolyai University
+    - Dublin City University
+    - Edgeryders
+    - ELTE Centre for Social Sciences
+    - European Citizen Action Service
+    - Goethe University Frankfurt
+    - Jasmine Foundation
+    - Universidad Carlos III de Madrid
+    - University of Copenhagen
+    - University of Parma
   description_en: "INTERFACED studies how people have taken part in politics since the Covid-19 pandemic, a period of declining trust in democracy and science and of growing social divisions. It examines how citizens interact with political institutions and whether these channels give them a real say in decision-making. The project combines surveys, experiments and fieldwork in eight European countries and Tunisia."
   description_es: "INTERFACED estudia cómo ha participado la ciudadanía en política desde la pandemia de Covid-19, un periodo de pérdida de confianza en la democracia y la ciencia y de divisiones sociales crecientes. Analiza cómo se relaciona la ciudadanía con las instituciones políticas y si esos cauces le dan una voz real en la toma de decisiones. El proyecto combina encuestas, experimentos y trabajo de campo en ocho países europeos y Túnez."
 - id: takepart
@@ -30,6 +44,8 @@ projects:
   tag_en: Funded by the European Climate Foundation
   tag_es: Financiado por la European Climate Foundation
   title: "Reasons, Emotions and Attitudes Towards Climate Change, Mitigation and Justice"
+  url: https://www.stareaclimei.ro/2024/capitole/capitolul-9-schimbarile-climatice-atitudini-si-perceptii-ale-romanilor-in-2024
+  url_label: report
   description_en: "READJUST Climate studies what mobilizes and demobilizes different social groups around climate change in Central and Eastern Europe. It examines the attitudes, values, lifestyles and political engagement of people who support, doubt or reject climate policies, and tests which ways of framing the climate crisis build support for climate action. The project combines nationally representative surveys, survey experiments and social media analysis."
   description_es: "READJUST Climate estudia qué moviliza y desmoviliza a distintos grupos sociales en torno al cambio climático en Europa Central y del Este. Analiza las actitudes, los valores, los estilos de vida y la participación política de quienes apoyan, dudan de o rechazan las políticas climáticas, y pone a prueba qué formas de presentar la crisis climática aumentan el apoyo a la acción climática. El proyecto combina encuestas representativas, experimentos de encuesta y análisis de redes sociales."
 - id: prodem
@@ -39,6 +55,7 @@ projects:
   tag_en: Funded by the Volkswagen Foundation
   tag_es: Financiado por la Volkswagen Foundation
   title: "Protest and Democracy: How Movement Parties, Social Movements and Active Citizens are Reshaping Europe"
+  url: https://prodem.uni-frankfurt.de/
   description_en: "ProDem studies how movement parties, social movements and active citizens are reshaping democracy in Europe. It examines who takes part in protest, how parties relate to protest and to their voters, and what these interactions mean for the quality of democracy. The project combines surveys, survey experiments, social media data and protest event analysis in Denmark, Germany, Hungary, Italy, Romania and the United Kingdom."
   description_es: "ProDem estudia cómo los partidos-movimiento, los movimientos sociales y la ciudadanía activa están transformando la democracia en Europa. Analiza quién participa en las protestas, cómo se relacionan los partidos con la protesta y con sus votantes, y qué suponen estas interacciones para la calidad democrática. El proyecto combina encuestas, experimentos de encuesta, datos de redes sociales y análisis de eventos de protesta en Dinamarca, Alemania, Hungría, Italia, Rumanía y el Reino Unido."
 - id: mobilise
@@ -48,5 +65,6 @@ projects:
   tag_en: Funded by the Open Research Area (ORA) scheme
   tag_es: Financiado por el Open Research Area (ORA) scheme
   title: "Determinants of \"Mobilisation\" at Home & Abroad: Analysing the Micro-Foundations of Out-Migration & Mass Protest"
+  url: https://mobiliseproject.com/
   description_en: "MOBILISE studies why, when the state fails to meet people's economic or political needs, some people protest while others emigrate. It examines how these two choices relate to each other in Ukraine, Poland, Morocco, Argentina and Belarus, and follows migrants from these countries to Germany, the United Kingdom and Spain. The project combines panel surveys, migrant and protest surveys, focus groups, life-history interviews and social media analysis."
   description_es: "MOBILISE estudia por qué, cuando el Estado no responde a las necesidades económicas o políticas de la ciudadanía, unas personas protestan y otras emigran. Analiza cómo se relacionan ambas decisiones en Ucrania, Polonia, Marruecos, Argentina y Bielorrusia, y sigue a sus migrantes en Alemania, el Reino Unido y España. El proyecto combina encuestas de panel, encuestas a migrantes y a manifestantes, grupos focales, entrevistas de historia de vida y análisis de redes sociales."
