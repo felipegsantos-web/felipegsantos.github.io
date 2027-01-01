@@ -78,3 +78,5 @@ Also published as: {{ profile.name_variants | join: ", " }}.
 ## Contact
 
 - Email: {{ profile.email }}
+- {{ profile.media_languages_en }} Topics: {{ profile.media_topics_en | join: "; " }}.
+- {{ profile.media_languages_es }} Temas: {{ profile.media_topics_es | join: "; " }}.

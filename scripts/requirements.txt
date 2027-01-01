@@ -1,0 +1,6 @@
+# For the checks: pip install -r scripts/requirements.txt (Python 3.12 or later). check_a11y.py also needs Google Chrome.
+axe-playwright-python==0.1.10
+beautifulsoup4==4.15.0
+pikepdf==10.16.0
+playwright==1.66.1
+PyYAML==6.0.3

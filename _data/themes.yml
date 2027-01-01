@@ -1,37 +1,48 @@
 # Research themes, in the order of the site (homepage, Research, filters, llms.txt). The drawing of each theme is _includes/drawings/<slug>.svg.
-# `summary` is the sentence of the homepage card and of the theme page; `description` is the meta description. The questions are in theme-answers.yml.
+# `summary` is the sentence of the homepage card and of the theme page. `title` and `description` are for search engines: they show in the results, in the
+# tab of the browser and when somebody shares the page, not on the page. The questions are in theme-answers.yml.
 - slug: democracy
   name_en: Democratic quality & backsliding
   summary_en: How opposition parties and voters respond to democratic backsliding, with research on Hungary.
-  description_en: How opposition parties and voters respond to democratic backsliding, with research on Hungary.
+  title_en: Democratic backsliding and the opposition in Hungary
+  description_en: Felipe G. Santos studies how opposition parties and voters respond to democratic backsliding, with research on Hungary.
   name_es: Calidad democrática y retroceso democrático
   summary_es: Cómo responden los partidos de la oposición y sus votantes al retroceso democrático, con investigación sobre Hungría.
-  description_es: Cómo responden los partidos de la oposición y sus votantes al retroceso democrático, con investigación sobre Hungría.
+  title_es: Retroceso democrático y oposición en Hungría
+  description_es: Felipe G. Santos investiga cómo responden los partidos de la oposición y sus votantes al retroceso democrático, con trabajos sobre Hungría.
 - slug: protest
   name_en: Protest & political participation
   summary_en: 'Who protests, how and why: in person, online or both, and how protests connect people and issues across Europe.'
-  description_en: 'Who protests, how and why: in person, online or both, and how protests connect people and issues across Europe.'
+  title_en: Protest and political participation in Europe
+  description_en: 'Felipe G. Santos studies who protests, how and why: in person, online or both, and how protests connect people and issues across Europe.'
   name_es: Protesta y participación política
   summary_es: 'Quién protesta, cómo y por qué: en persona, online o de ambas formas, y cómo las protestas conectan a personas y temas en toda Europa.'
-  description_es: 'Quién protesta, cómo y por qué: en persona, online o de ambas formas, y cómo las protestas conectan a personas y temas en toda Europa.'
+  title_es: Protesta y participación política en Europa
+  description_es: 'Felipe G. Santos investiga quién protesta, cómo y por qué: en persona, online o de ambas formas, y cómo las protestas conectan a personas y temas en toda Europa.'
 - slug: movementparties
   name_en: Participation in electoral and non-electoral politics
   summary_en: 'How protest movements and electoral politics interact: through movement parties, protest voters, and the fluid boundary between the street and the ballot box.'
-  description_en: 'How protest movements and electoral politics interact: through movement parties, protest voters, and the fluid boundary between the street and the ballot box.'
+  title_en: Movement parties and protest
+  description_en: 'Felipe G. Santos studies how protest movements and electoral politics interact: through movement parties, protest voters, and the fluid boundary between the street and the ballot box.'
   name_es: Participación en política electoral y no electoral
   summary_es: 'Cómo interactúan los movimientos de protesta y la política electoral: a través de los partidos-movimiento, los votantes de protesta y el límite fluido entre la calle y las urnas.'
-  description_es: 'Cómo interactúan los movimientos de protesta y la política electoral: a través de los partidos-movimiento, los votantes de protesta y el límite fluido entre la calle y las urnas.'
+  title_es: Partidos-movimiento y protesta
+  description_es: 'Felipe G. Santos investiga cómo interactúan los movimientos de protesta y la política electoral: a través de los partidos-movimiento, los votantes de protesta y el límite fluido entre la calle y las urnas.'
 - slug: care
   name_en: Care, empowerment & social movements
   summary_en: How empathy, solidarity and care help movements mobilize people facing eviction.
-  description_en: How empathy, solidarity and care help movements mobilize people facing eviction.
+  title_en: 'Housing movements and care: the PAH in Spain'
+  description_en: Felipe G. Santos studies how empathy, solidarity and care help movements mobilize people facing eviction.
   name_es: Cuidados, empoderamiento y movimientos sociales
   summary_es: Cómo la empatía, la solidaridad y el cuidado ayudan a los movimientos a movilizar a personas amenazadas de desahucio.
-  description_es: Cómo la empatía, la solidaridad y el cuidado ayudan a los movimientos a movilizar a personas amenazadas de desahucio.
+  title_es: 'Movimientos por la vivienda y cuidados: la PAH'
+  description_es: Felipe G. Santos investiga cómo la empatía, la solidaridad y el cuidado ayudan a los movimientos a movilizar a personas amenazadas de desahucio.
 - slug: farright
   name_en: The far right in Europe
   summary_en: 'Far-right parties, educational institutions, anti-gender movements and civil society strategies: how the far right builds power and contests liberal democracy, in Spain and across Europe.'
-  description_en: 'Far-right parties, educational institutions, anti-gender movements and civil society strategies: how the far right builds power and contests liberal democracy, in Spain and across Europe.'
+  title_en: The far right in Spain and Europe
+  description_en: Felipe G. Santos studies how the far right builds power and contests liberal democracy in Spain and across Europe, through parties, educational institutions, anti-gender movements and civil society organizations.
   name_es: La ultraderecha en Europa
   summary_es: 'Partidos de ultraderecha, instituciones educativas, movimientos antigénero y estrategias en la sociedad civil: cómo la ultraderecha construye poder y cuestiona la democracia liberal, en España y en el conjunto de Europa.'
-  description_es: 'Partidos de ultraderecha, instituciones educativas, movimientos antigénero y estrategias en la sociedad civil: cómo la ultraderecha construye poder y cuestiona la democracia liberal, en España y en el conjunto de Europa.'
+  title_es: La ultraderecha en España y Europa
+  description_es: Felipe G. Santos investiga cómo la ultraderecha construye poder y cuestiona la democracia liberal en España y en Europa, a través de partidos, instituciones educativas, movimientos antigénero y organizaciones de la sociedad civil.

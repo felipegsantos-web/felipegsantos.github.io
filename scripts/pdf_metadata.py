@@ -1,72 +1,48 @@
 #!/usr/bin/env python3
-"""Set /Title, /Author and /Subject in each PDF of documents/publications/ from _data/publications.yml.
+"""Writes the title, the authors and the venue of each work of _data/publications.yml into its PDF. The pages are not touched.
 
-  /Title    the work's title, without HTML
-  /Author   the authors (the editors for the edited volume) in order, separated by commas
-  /Subject  the venue line as shown on the site (English page)
-
-The page content is not touched.
-Usage: python3 scripts/pdf_metadata.py [--check]      (--check changes nothing and fails if a /Title does not match its entry; used in CI)
-Needs: pikepdf, pypdf, pyyaml.
+Usage: python3 scripts/pdf_metadata.py     (after adding a PDF or changing its entry; check.py fails if they do not match)
 """
 import re
-import sys
 from pathlib import Path
 
-import yaml
 import pikepdf
-from pypdf import PdfReader
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def plain(html):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html)).strip()
+    return " ".join(re.sub(r"<[^>]+>", "", html).split())
 
 
-def subject(w):
-    """The venue line, as _includes/work.html builds it for the English page."""
-    if w["type"] == "article":
-        if "volume" not in w:
-            return f"{w['venue']}, online first."
-        issue = f"({w['issue']})" if "issue" in w else ""
-        pages = f", {w['pages']}" if "pages" in w else ""
-        return f"{w['venue']}, {w['volume']}{issue}{pages}."
-    return plain(w["venue"])
+def venue(work):
+    """The line under the authors, as _includes/work.html builds it in English."""
+    if work["type"] != "article":
+        return plain(work["venue"])
+    if "volume" not in work:
+        return f"{work['venue']}, online first."
+    issue = f"({work['issue']})" if "issue" in work else ""
+    pages = f", {work['pages']}" if "pages" in work else ""
+    return f"{work['venue']}, {work['volume']}{issue}{pages}."
 
 
-def expected(w):
-    return {"/Title": plain(w["title"]), "/Author": ", ".join(w["authors"]), "/Subject": subject(w)}
-
-
-def main():
-    check = "--check" in sys.argv
-    works = yaml.safe_load((ROOT / "_data/publications.yml").read_text(encoding="utf-8"))
-    errors = 0
-    for w in works:
-        if not w.get("pdf"):
-            continue
-        path = ROOT / w["pdf"].lstrip("/")
-        want = expected(w)
-        if check:
-            info = PdfReader(path).metadata or {}
-            for key, value in want.items():
-                if info.get(key) != value:
-                    print(f"ERROR {path.name}: {key} is {info.get(key)!r}, expected {value!r}")
-                    errors += 1
-            continue
-        # pikepdf keeps the page content streams as they are; the XMP packet is dropped so that it cannot contradict the document information.
-        with pikepdf.open(path, allow_overwriting_input=True) as pdf:
-            if "/Metadata" in pdf.Root:
-                del pdf.Root["/Metadata"]
-            for key, value in want.items():
-                pdf.docinfo[key] = value
-            pdf.save(path, object_stream_mode=pikepdf.ObjectStreamMode.preserve, compress_streams=False, recompress_flate=False)
-        print(f"{path.name}: {want['/Title'][:60]}")
-    if check:
-        print(f"{len(works)} works checked, {errors} problems")
-    return 1 if errors else 0
+def expected(work):
+    return {"/Title": plain(work["title"]), "/Author": ", ".join(work["authors"]), "/Subject": venue(work)}
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    for work in yaml.safe_load((ROOT / "_data/publications.yml").read_text(encoding="utf-8")):
+        if not work.get("pdf"):
+            continue
+        path = ROOT / work["pdf"].lstrip("/")
+        with pikepdf.open(path, allow_overwriting_input=True) as pdf:
+            if all(str(pdf.docinfo.get(key)) == value for key, value in expected(work).items()):
+                continue
+            # the other place for these details (XMP) goes, so that it cannot say something else
+            if "/Metadata" in pdf.Root:
+                del pdf.Root["/Metadata"]
+            for key, value in expected(work).items():
+                pdf.docinfo[key] = value
+            pdf.save(path, object_stream_mode=pikepdf.ObjectStreamMode.preserve, compress_streams=False, recompress_flate=False)
+        print(f"{path.name}: {expected(work)['/Title'][:60]}")

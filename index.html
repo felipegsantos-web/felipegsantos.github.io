@@ -8,7 +8,7 @@ layout: null
 <meta charset="utf-8">
 <script>!function(r){var t;try{t=localStorage.getItem('site-theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ profile.name }}</title>
+<title>{{ site.pages | where: "url", "/en/" | map: "title" | first }}</title>
 <meta name="description" content="{{ profile.meta_description_en }}">
 <meta name="author" content="{{ profile.name }}">
 <link rel="canonical" href="{{ site.url }}/en/">

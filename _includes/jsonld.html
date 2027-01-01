@@ -15,7 +15,7 @@
 {%- include jsonld-media.html %}
 {%- elsif page.jsonld == "publications" or page.theme %}
 {%- if page.theme %}{% assign parts = site.data.publications | where_exp: "p", "p.themes contains page.theme" %}{% else %}{% assign parts = site.data.publications %}{% endif %}
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": {{ page_title | jsonify }}, "description": {{ page_description | jsonify }}, "url": {{ site.url | append: page.url | jsonify }}, "inLanguage": {{ L | jsonify }}, "author": {"@id": {{ site.url | append: "/#person" | jsonify }}}, "hasPart": [{% for pub in parts %}{"@id": {{ site.url | append: "/#work-" | append: pub.id | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": {{ page_title | jsonify }}, "description": {{ page_description | jsonify }}, "url": {{ site.url | append: page.url | jsonify }}, "inLanguage": {{ L | jsonify }}{% if page.last_modified_at %}, "dateModified": {{ page.last_modified_at | jsonify }}{% endif %}, "author": {"@id": {{ site.url | append: "/#person" | jsonify }}}, "hasPart": [{% for pub in parts %}{"@id": {{ site.url | append: "/#work-" | append: pub.id | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}</script>
 {%- for pub in parts %}
 {%- include jsonld-work.html pub=pub %}
 {%- endfor %}

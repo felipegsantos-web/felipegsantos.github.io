@@ -1,9 +1,9 @@
 name: Site
 
 on:
-  pull_request:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -22,8 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # _plugins/last_modified.rb reads dates from the git history for <lastmod> in sitemap.xml
-          fetch-depth: 0
+          fetch-depth: 0 # the dates in sitemap.xml come from the history (_plugins/last_modified.rb)
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -33,15 +32,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          cache: npm
-          cache-dependency-path: scripts/a11y/package-lock.json
-
-      - name: Install Python dependencies
-        run: pip install beautifulsoup4 pyyaml pypdf pikepdf
+      - run: pip install -r scripts/requirements.txt
 
       - name: Build
         run: |
@@ -52,48 +46,19 @@ jobs:
             exit 1
           fi
 
-      - name: Internal links and images (html-proofer)
-        run: bundle exec htmlproofer ./_site --disable-external
+      - name: Links, languages, structured data, texts, PDFs and colors
+        run: python3 scripts/check.py
 
-      - name: Language pairs and hreflang
-        run: python3 scripts/check_hreflang.py _site
+      - name: Accessibility (WCAG 2.2 AA)
+        run: python3 scripts/check_a11y.py
 
-      - name: JSON-LD against _data
-        run: python3 scripts/check_jsonld.py _site
-
-      - name: Name variants, meta descriptions and llms.txt
-        run: python3 scripts/check_visibility.py _site
-
-      - name: Media summaries
-        run: python3 scripts/check_media.py
-
-      - name: PDF titles, authors and subjects against _data
-        run: python3 scripts/pdf_metadata.py --check
-
-      - name: Old PDF paths redirect to files that exist
-        run: python3 scripts/check_pdf_redirects.py _site
-
-      - name: Theme answer texts
-        run: python3 scripts/check_theme_answers.py
-
-      - name: Contrast of every text and background pair
-        run: python3 scripts/check_contrast.py
-
-      - name: Accessibility (axe, WCAG 2.2 AA, both themes, both widths)
-        working-directory: scripts/a11y
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium
-          node axe.mjs ../../_site
-
-      - name: Upload site
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push'
         with:
           path: _site
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -105,3 +70,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+      # IndexNow: asks Bing and other search engines to read the pages again. If it fails, the site is published all the same.
+      - name: Tell search engines that the site has changed
+        continue-on-error: true
+        env:
+          SITE: https://www.felipegsantos.com
+        run: |
+          pages=$(curl -sSf "$SITE/sitemap.xml" | grep -oP '(?<=<loc>)[^<]+' | jq -R . | jq -s .)
+          key=$(curl -sSf "$SITE/indexnow-key.txt")
+          jq -n --arg site "$SITE" --arg key "$key" --argjson pages "$pages" \
+            '{host: ($site | ltrimstr("https://")), key: $key, keyLocation: "\($site)/indexnow-key.txt", urlList: $pages}' |
+            curl -sS --fail-with-body -w 'Answer: %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @- https://api.indexnow.org/indexnow

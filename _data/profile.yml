@@ -191,15 +191,27 @@ posts:
     project: mobilise
     from: 2019-08
     to: 2020-12
-# `knowsAbout` in the JSON-LD.
-knows_about:
-  - Democracy
-  - Attitudes Toward Democracy
-  - Democratic Backsliding
-  - Political Participation
-  - Protest
-  - Social Movements
-  - Far-Right Politics
-  - Anti-Gender Movements
-  - Anti-Feminist Movements
-  - Housing Movements
+# Only in the structured data, for search engines: the languages he works in, and his topics.
+languages: [es, en, it, fr]
+topics_en:
+  - Democracy and how citizens understand it
+  - Democratic backsliding
+  - Political participation
+  - Protest and social movements
+  - Movement parties
+  - The far right in Spain and Europe
+  - Vox (Spanish political party)
+  - Anti-gender and anti-feminist movements
+  - Housing movements
+  - Plataforma de Afectados por la Hipoteca (PAH)
+topics_es:
+  - La democracia y cómo la entiende la ciudadanía
+  - Retroceso democrático
+  - Participación política
+  - Protesta y movimientos sociales
+  - Partidos-movimiento
+  - La ultraderecha en España y Europa
+  - Vox (partido político español)
+  - Movimientos antigénero y antifeministas
+  - Movimientos por la vivienda
+  - Plataforma de Afectados por la Hipoteca (PAH)

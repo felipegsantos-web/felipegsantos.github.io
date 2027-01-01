@@ -4,4 +4,4 @@
 {%- endcomment -%}
 {%- include vars.html -%}
 {%- capture person_node %}{% include jsonld-person-node.html lang=L %}{% endcapture -%}
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": {{ site.url | append: page.url | jsonify }}, "inLanguage": {{ L | jsonify }}, "mainEntity": {{ person_node | strip }}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": {{ site.url | append: page.url | jsonify }}, "inLanguage": {{ L | jsonify }}{% if page.last_modified_at %}, "dateModified": {{ page.last_modified_at | jsonify }}{% endif %}, "mainEntity": {{ person_node | strip }}}</script>
