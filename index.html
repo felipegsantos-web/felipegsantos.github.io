@@ -58,7 +58,8 @@ layout: null
 <body>
 <main class="root-card">
   <h1>{{ profile.name }}</h1>
-  <p class="role">{{ profile.position_en }} · {{ profile.posts[0].institution }}</p>
+  {%- assign current_posts = profile.posts | where: "status", "current" %}
+  <p class="role">{% for p in current_posts %}{{ p.role_en }}, {{ p.institution_short }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
   <p class="bio">{{ profile.bio_en }}</p>
   <p class="bio" lang="es">{{ profile.bio_es }}</p>
   <nav aria-label="Language selection">

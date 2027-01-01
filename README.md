@@ -64,7 +64,7 @@ Optional fields: `venue_es` (if the Spanish line differs), `book_title`, `publis
 
 ### Identity, structured data and theme texts
 
-`_data/profile.yml` is the single source for the JSON-LD `Person` (`_includes/jsonld-person.html`), `llms.txt`, the footer and the meta tags: name and variants, position, canonical descriptions (`description_en` / `description_es`, for the JSON-LD and `llms.txt`), the visible bio of the root page without the other spellings of the name (`bio_en` / `bio_es`), the short descriptions for search results (`meta_description_en` / `meta_description_es`, about 155 characters, used only for the homepages and the root page's `<meta name="description">`), profiles (`profiles` are the icons, `other_profiles` only feed `sameAs` and `llms.txt`) and the images. Each publication gets its own block from `_includes/jsonld-work.html`. The lead paragraph and the question sections of each theme page are in `_data/theme-answers.yml`.
+`_data/profile.yml` is the single source for the JSON-LD `Person` (`_includes/jsonld-person.html`), `llms.txt`, the homepage texts (`home_*`), the footer and the meta tags: name and variants, position, current and past posts (`posts`: the footer, the CV and `worksFor` in the JSON-LD show every post with `status: current`, in file order), canonical descriptions (`description_en` / `description_es`, for the JSON-LD and `llms.txt`), the visible bio of the root page without the other spellings of the name (`bio_en` / `bio_es`), the short descriptions for search results (`meta_description_en` / `meta_description_es`, about 155 characters, used only for the homepages and the root page's `<meta name="description">`), profiles (`profiles` are the icons, `other_profiles` only feed `sameAs` and `llms.txt`) and the images. Each publication gets its own block from `_includes/jsonld-work.html`. The lead paragraph and the question sections of each theme page are in `_data/theme-answers.yml`.
 
 ### A media item
 
@@ -72,7 +72,7 @@ Add an entry at the top of `_data/media.yml` (newest first) with: `id`, `outlet`
 
 ### A project
 
-Add an entry to `_data/projects.yml` with `status: current` or `past` (newest first within each). Only fill in what a source gives: `title`, `funder`, `host`, `years`, `role`, `grant`, `description_en` / `description_es`. The research page and the CV section "Grants and projects" are generated from it. The posts shown on the CV and the homepage sentence come from `posts` in `_data/profile.yml`; the email address is `email` in the same file and is the only place it is written.
+Add an entry to `_data/projects.yml` with `status: current` or `past` (newest first within each). Only fill in what a source gives: `title`, `funder`, `host`, `years`, `role`, `grant`, `description_en` / `description_es`. The research page and the CV section "Grants and projects" are generated from it. The posts shown on the CV, in the footer and in the structured data come from `posts` in `_data/profile.yml`, and the texts of the homepage are `home_*` in the same file; the email address is `email` there and is the only place it is written.
 
 ### A news item
 

@@ -1,15 +1,17 @@
 # Who the site is about. `email` is the only place the address is written; templates build every mailto: link from it.
-# This file is the single source for the JSON-LD, llms.txt, the footer and the meta tags.
+# This file is the single source for the JSON-LD, llms.txt, the footer, the meta tags and the texts of the homepage.
+# City St George's appears in: description_*, bio_*, meta_description_*, home_posts_*, home_project_*, short_bio_* and the post `city`,
+# and in the front matter `description` of the CV and contact pages (en/ and es/). If that post ends, those are the lines to change.
 name: Felipe G. Santos
 # Other spellings of the name (schema.org alternateName). They are also highlighted in publication author lists, like `name`.
 name_variants:
   - Felipe González Santos
   - F. Gonzalez Santos
   - F. G. Santos
-# Current job title; the organization and department come from the current post in `posts` below.
-position_en: Postdoctoral Research Fellow
-position_es: Investigador postdoctoral
-email: f.santos@city.ac.uk
+# Main job title (JSON-LD, CV page, root page). The organizations and departments come from the current posts in `posts` below.
+position_en: Ramón y Cajal Fellow
+position_es: Investigador Ramón y Cajal
+email: fsantos@poli.uned.es
 orcid: 0000-0001-7006-2088
 twitter: "@feligsantos"
 # Homepage photo (4:5, 400 px wide) and the 1200x630 image for og:image.
@@ -19,52 +21,80 @@ image_height: 500
 og_image: /images/felipe-g-santos-og.jpg
 og_image_width: 1200
 og_image_height: 630
-# Canonical description. Used word for word wherever a description of Felipe is needed (JSON-LD, llms.txt, other pages' meta descriptions).
+# Canonical description. Used word for word wherever a description of Felipe is needed (JSON-LD, llms.txt).
 description_en: >-
-  Felipe G. Santos (Felipe González Santos) is a political sociologist and
-  Postdoctoral Research Fellow at City St George's, University of London. He
-  studies why people protest, how far-right actors build support through civil
-  society, and how attitudes toward democracy shape political participation,
-  drawing on cross-national surveys, survey experiments and fieldwork across
-  Europe.
+  Felipe G. Santos (Felipe González Santos) is a political sociologist, Ramón y Cajal Fellow at UNED (Universidad Nacional
+  de Educación a Distancia), Spain, and Research Fellow at City St George's, University of London. He studies how citizens
+  make democracies last or contribute to their erosion: the different ways people understand democracy, how those views shape
+  their political participation, and how taking part in politics changes them. He combines surveys with embedded experiments,
+  social media analysis and qualitative research. He is the author of Social Movements that Care (Palgrave Macmillan, 2024).
 description_es: >-
-  Felipe G. Santos (Felipe González Santos) es sociólogo político e
-  investigador postdoctoral en City St George's, University of London. Estudia
-  por qué la gente protesta, cómo la ultraderecha construye apoyos a través de
-  la sociedad civil y cómo las actitudes hacia la democracia condicionan la
-  participación política, con encuestas comparadas, experimentos de encuesta y
-  trabajo de campo en Europa.
-# The same sentence without the other spelling of the name: the visible bio on the root page.
+  Felipe G. Santos (Felipe González Santos) es sociólogo político, investigador Ramón y Cajal en la UNED (Universidad Nacional
+  de Educación a Distancia) e investigador en City St George's, University of London. Investiga cómo la ciudadanía hace que las
+  democracias perduren o contribuye a su erosión: las distintas maneras en que la gente entiende la democracia, cómo esas ideas
+  condicionan su participación política y cómo participar en política las cambia. Combina encuestas y experimentos de encuesta
+  con datos de redes sociales e investigación cualitativa. Es autor de Social Movements that Care (Palgrave Macmillan, 2024).
+# The same text without the other spelling of the name: the visible bio on the root page.
 bio_en: >-
-  Felipe G. Santos is a political sociologist and Postdoctoral Research Fellow
-  at City St George's, University of London. He studies why people protest, how
-  far-right actors build support through civil society, and how attitudes
-  toward democracy shape political participation, drawing on cross-national
-  surveys, survey experiments and fieldwork across Europe.
+  Felipe G. Santos is a political sociologist, Ramón y Cajal Fellow at UNED (Universidad Nacional de Educación a Distancia),
+  Spain, and Research Fellow at City St George's, University of London. He studies how citizens make democracies last or
+  contribute to their erosion: the different ways people understand democracy, how those views shape their political
+  participation, and how taking part in politics changes them. He combines surveys with embedded experiments, social media
+  analysis and qualitative research. He is the author of Social Movements that Care (Palgrave Macmillan, 2024).
 bio_es: >-
-  Felipe G. Santos es sociólogo político e investigador postdoctoral en City St
-  George's, University of London. Estudia por qué la gente protesta, cómo la
-  ultraderecha construye apoyos a través de la sociedad civil y cómo las
-  actitudes hacia la democracia condicionan la participación política, con
-  encuestas comparadas, experimentos de encuesta y trabajo de campo en Europa.
-# Short descriptions for search results (about 155 characters). Only the homepages' <meta name="description"> and og:description
+  Felipe G. Santos es sociólogo político, investigador Ramón y Cajal en la UNED (Universidad Nacional de Educación a Distancia)
+  e investigador en City St George's, University of London. Investiga cómo la ciudadanía hace que las democracias perduren o
+  contribuye a su erosión: las distintas maneras en que la gente entiende la democracia, cómo esas ideas condicionan su
+  participación política y cómo participar en política las cambia. Combina encuestas y experimentos de encuesta con datos de
+  redes sociales e investigación cualitativa. Es autor de Social Movements that Care (Palgrave Macmillan, 2024).
+# Short descriptions for search results (160 characters at most). Only the homepages' <meta name="description"> and og:description
 # and the root page's <meta name="description"> use them; the JSON-LD keeps the full description above.
 meta_description_en: >-
-  Felipe G. Santos (Felipe González Santos), political sociologist at City St George's, University of London: protest, democracy and the far right in Europe.
+  Felipe G. Santos is a political sociologist, Ramón y Cajal Fellow at UNED, Spain, and Research Fellow at City St George's, University of London, UK.
 meta_description_es: >-
-  Felipe G. Santos (Felipe González Santos), sociólogo político en City St George's, University of London: protesta, democracia y ultraderecha en Europa.
-# First paragraph of the homepage.
-intro_en: >-
-  I study why people take to the streets, how the far right builds power, and
-  how attitudes toward democracy shape political participation. My work
-  combines cross-national surveys and survey experiments with social media and
-  network analysis, interviews and ethnography.
-intro_es: >-
-  Investigo por qué la gente sale a la calle, cómo la ultraderecha construye
-  poder y cómo las actitudes hacia la democracia condicionan la participación
-  política. Mi trabajo combina encuestas comparadas y experimentos de encuesta
-  con datos de redes sociales, análisis de redes, entrevistas y etnografía.
-# "For media" block on the contact pages: languages, then a short list of topics.
+  Felipe G. Santos es sociólogo político, investigador Ramón y Cajal en la UNED e investigador en City St George's, University of London, Reino Unido.
+# Homepage, in this order: posts, lead sentence (the largest text under the name), text, current project. Inline HTML allowed.
+home_posts_en: >-
+  I am a political sociologist, Ramón y Cajal Fellow at the Department of Political Science and Administration at
+  <a href="https://www.uned.es/" target="_blank" rel="noopener" class="inline-link">UNED</a> and Research Fellow at the
+  Department of Sociology and Criminology at City St George's, University of London.
+home_posts_es: >-
+  Soy sociólogo político, investigador Ramón y Cajal en el Departamento de Ciencia Política y de la Administración de la
+  <a href="https://www.uned.es/" target="_blank" rel="noopener" class="inline-link">UNED</a> e investigador en el
+  Departamento de Sociología y Criminología de City St George's, University of London.
+home_lead_en: I study how citizens make democracies last or contribute to their erosion.
+home_lead_es: Investigo cómo la ciudadanía hace que las democracias perduren o contribuye a su erosión.
+home_text_en: >-
+  People understand democracy in many different ways. I examine how these understandings help advance or undermine its
+  different components. I combine surveys with embedded experiments, social media analysis and qualitative research to study
+  how people's views of democracy shape their political participation, electoral and non-electoral, and how taking part in
+  politics changes those views.
+home_text_es: >-
+  La gente entiende la democracia de maneras muy distintas. Analizo cómo esas formas de entenderla ayudan a reforzar o a
+  debilitar sus diferentes componentes. Combino encuestas y experimentos de encuesta con datos de redes sociales e
+  investigación cualitativa para estudiar cómo la idea que cada persona tiene de la democracia condiciona su participación
+  política, electoral y no electoral, y cómo participar en política cambia esa idea.
+home_project_en: >-
+  At City St George's, I work on <a href="https://www.interfaced.eu/" target="_blank" rel="noopener" class="inline-link">INTERFACED</a>,
+  a project funded by Horizon Europe.
+home_project_es: >-
+  En City St George's trabajo en <a href="https://www.interfaced.eu/" target="_blank" rel="noopener" class="inline-link">INTERFACED</a>,
+  un proyecto financiado por Horizon Europe.
+# First sentence of the Research page.
+research_intro_en: >-
+  My work combines cross-national surveys and survey experiments with social media and network analysis, interviews and ethnography.
+research_intro_es: >-
+  Mi trabajo combina encuestas comparadas y experimentos de encuesta con datos de redes sociales, análisis de redes, entrevistas y etnografía.
+# Short bio on the contact pages, for journalists and event programs. Inline HTML allowed.
+short_bio_en: >-
+  Felipe G. Santos is a political sociologist and Ramón y Cajal Fellow at UNED, Spain, and a Research Fellow at City St George's,
+  University of London. He studies how citizens make democracies last or contribute to their erosion. He is the author of
+  <em>Social Movements that Care</em> (Palgrave Macmillan, 2024).
+short_bio_es: >-
+  Felipe G. Santos es sociólogo político, investigador Ramón y Cajal en la UNED e investigador en City St George's, University
+  of London. Estudia cómo la ciudadanía hace que las democracias perduren o contribuye a su erosión. Es autor de
+  <em>Social Movements that Care</em> (Palgrave Macmillan, 2024).
+# "For media" block on the contact and media pages: languages, then a short list of topics.
 media_languages_en: Interviews in Spanish, English, Italian and French.
 media_languages_es: Entrevistas en español, inglés, italiano y francés.
 media_topics_en:
@@ -116,32 +146,45 @@ other_profiles:
     label: City Research Online (City author page)
     url: https://openaccess.city.ac.uk/view/creators_id/f=2Esantos.html
 # Posts, newest first. `from` / `to` are YYYY-MM; no `to` means the post is current.
-# `project` is the id of an entry in projects.yml. `cv_projects` lists the projects the post has covered (shown by name on the CV; funders appear only in "Grants and projects").
-# Dates: December 2020 and August 2019 to December 2020 as given by Felipe; Babeș-Bolyai to July 2026 as given by Felipe (the CV PDF still says "Present").
+# `institution` is the name used in the structured data; `institution_en` / `institution_es` replace it on the CV page where the
+# displayed form differs, and `institution_short` is the form used in the footer. `department_es` only where a Spanish name exists:
+# foreign institutions keep their official English names on the Spanish pages.
+# `project` is the id of an entry in projects.yml.
 posts:
+  - id: uned
+    status: current
+    role_en: Ramón y Cajal Fellow
+    role_es: Investigador Ramón y Cajal
+    department_en: Department of Political Science and Administration
+    department_es: Departamento de Ciencia Política y de la Administración
+    institution: Universidad Nacional de Educación a Distancia (UNED)
+    institution_en: UNED (Universidad Nacional de Educación a Distancia)
+    institution_short: UNED
+    institution_url: https://www.uned.es/
+    place_en: Madrid, Spain
+    place_es: Madrid, España
+    from: 2027-01
   - id: city
     status: current
-    role_en: Postdoctoral Research Fellow
-    role_es: Investigador postdoctoral
+    role_en: Research Fellow
+    role_es: Investigador
     department_en: Department of Sociology and Criminology
     institution: City St George's, University of London
+    institution_short: City St George's, University of London
     institution_url: https://www.citystgeorges.ac.uk/
     place_en: London, UK
     place_es: Londres, Reino Unido
     project: interfaced
-    cv_projects: [prodem, interfaced]
     from: 2020-12
   - id: babes-bolyai
     status: past
     role_en: Postdoctoral Research Fellow
     role_es: Investigador postdoctoral
     department_en: Faculty of Political, Administrative and Communication Sciences
-    institution_en: Babeș-Bolyai University
-    institution_es: Universidad Babeș-Bolyai
+    institution: Babeș-Bolyai University
     place_en: Cluj-Napoca, Romania
     place_es: Cluj-Napoca, Rumanía
     project: takepart
-    cv_projects: [takepart]
     from: 2023-08
     to: 2026-07
   - id: manchester
@@ -149,21 +192,20 @@ posts:
     role_en: Postdoctoral Research Associate
     role_es: Investigador postdoctoral asociado
     department_en: School of Social Sciences
-    institution_en: University of Manchester
-    institution_es: Universidad de Manchester
+    institution: University of Manchester
     place_en: Manchester, UK
     place_es: Mánchester, Reino Unido
     project: mobilise
-    cv_projects: [mobilise]
     from: 2019-08
     to: 2020-12
 # `knowsAbout` in the JSON-LD.
 knows_about:
+  - Democracy
+  - Attitudes Toward Democracy
+  - Democratic Backsliding
   - Political Participation
   - Protest
   - Social Movements
-  - Democracy
-  - Democratic Backsliding
   - Far-Right Politics
   - Anti-Gender Movements
   - Anti-Feminist Movements

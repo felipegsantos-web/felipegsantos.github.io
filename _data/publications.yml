@@ -247,7 +247,7 @@
   oa_url: https://openaccess.city.ac.uk/id/eprint/34087/1/MERCEA~1.PDF
   oa_version: published
 - id: 2025-vox-top-down-cso
-  type: profile
+  type: article
   lang: en
   status: published
   year: 2025
@@ -269,8 +269,8 @@
   - far-right
   - spain
   - vox
-  summary_en: 'This profile examines four organizations created and led by Vox members: the trade union Solidaridad, the urban group Mi Barrio Seguro, the environmental group Nostra Terra and the women''s organization AMPI. Presenting themselves as grassroots groups, they let the party recast labor rights, urban policy, the environment and women''s rights from a far-right perspective, and connect its electoral and non-electoral activity.'
-  summary_es: 'Este perfil analiza cuatro organizaciones creadas y dirigidas por miembros de Vox: el sindicato Solidaridad, el colectivo urbano Mi Barrio Seguro, el grupo ecologista Nostra Terra y la organización de mujeres AMPI. Presentándose como grupos de base, permiten al partido reformular desde la ultraderecha cuestiones como los derechos laborales, la política urbana, el medio ambiente y los derechos de las mujeres, y conectar su actividad electoral y no electoral.'
+  summary_en: 'This article examines four organizations created and led by Vox members: the trade union Solidaridad, the urban group Mi Barrio Seguro, the environmental group Nostra Terra and the women''s organization AMPI. Presenting themselves as grassroots groups, they let the party recast labor rights, urban policy, the environment and women''s rights from a far-right perspective, and connect its electoral and non-electoral activity.'
+  summary_es: 'Este artículo analiza cuatro organizaciones creadas y dirigidas por miembros de Vox: el sindicato Solidaridad, el colectivo urbano Mi Barrio Seguro, el grupo ecologista Nostra Terra y la organización de mujeres AMPI. Presentándose como grupos de base, permiten al partido reformular desde la ultraderecha cuestiones como los derechos laborales, la política urbana, el medio ambiente y los derechos de las mujeres, y conectar su actividad electoral y no electoral.'
   why_en: 'It documents a strategy that differs both from infiltrating existing civil society and from becoming a movement party: a far-right party creating its own organizations on issues associated with the left.'
   why_es: 'Documenta una estrategia distinta tanto de la infiltración en la sociedad civil existente como de la conversión en partido-movimiento: un partido de ultraderecha que crea sus propias organizaciones en temas asociados a la izquierda.'
   oa_url: https://openaccess.city.ac.uk/id/eprint/33256/1/PROFILE%20%20Far-right%20strategies%20to%20co-opt%20progressive%20politics%20%20Vox%20s%20top-down%20civil%20society%20organizations%20in%20Spain.pdf
@@ -287,6 +287,7 @@
   title: 'Young democrats, critical citizens and protest voters: studying the profiles of movement party supporters'
   venue: Acta Politica
   volume: 60
+  issue: 1
   pages: 167-188
   doi: 10.1057/s41269-023-00321-7
   url: https://doi.org/10.1057/s41269-023-00321-7

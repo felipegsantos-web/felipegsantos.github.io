@@ -1,8 +1,8 @@
 # The book page (/en/publications/social-movements-that-care/ and the Spanish pair). Source: docs/publications-content.md, section 6.
 # The publication entry is `2024-social-movements-that-care` in publications.yml (title, year, link).
 subtitle: Empathy, Solidarity, and Empowerment in the Fight Against Evictions
-publisher_en: Palgrave Macmillan
-publisher_es: Palgrave Macmillan
+publisher_en: Palgrave Macmillan, 2024
+publisher_es: Palgrave Macmillan, 2024
 publisher_url: https://link.springer.com/book/10.1007/978-3-031-74296-5
 cover:
   file: /images/social-movements-that-care.webp
@@ -28,15 +28,19 @@ contents:
   - Identity Care and Becoming Activists
   - Facilitating Commitment Through Participatory Care
   - Care, Solidarity, Coalitions, and Power
-# Quoted exactly as printed in the book, in English on both pages (the dashes in the Tronto quote are in the original).
+# `text` is quoted exactly as printed in the book, in English on both pages (the dashes in the Tronto quote are in the original).
+# `quote` is the sentence shown in large type; the Full text button opens `text`.
 endorsements:
-  - text: "Based on a most insightful analysis of one of the most inspiring and consequential networks of activists against house evictions in Spain, this book originally investigates the practices of care developed in order to overcome the immobilising effects of some grievances and emotions. Adopting a relational, strategic and dynamic perspective, it shows the empowering effects of affective care, identity care and participation care."
+  - quote: "A most insightful analysis of one of the most inspiring and consequential networks of activists against house evictions in Spain."
+    text: "Based on a most insightful analysis of one of the most inspiring and consequential networks of activists against house evictions in Spain, this book originally investigates the practices of care developed in order to overcome the immobilising effects of some grievances and emotions. Adopting a relational, strategic and dynamic perspective, it shows the empowering effects of affective care, identity care and participation care."
     who: Donatella della Porta
     role: Professor of Political Science and Director of the Center on Social Movement Studies (COSMOS), Scuola Normale Superiore
-  - text: "How do grievances lead to grassroots mobilisation? This excellent book offers a new theoretical explanation which is unusual in social movement studies: there is a fundamental \"logic of care\" when solidarity early-risers politicise the grievances of those more affected by social injustice, and mobilise together. The case of the anti-home evictions struggles in Spain, led by the PAH (Platform for People Affected by Mortgages) provides a solid empirical ground for this argument. This book also helps understand how the PAH overcame the risks of being a mere assistance-based or self-help organisation, with an exemplar autonomous and caring way of organising. And they impressively did so in the midst of a dramatic wave of housing dispossession for the impoverished working class, while facing brutal post-2008 austerity policies. A must-read for housing and social movement scholars and activists!"
+  - quote: "This excellent book offers a new theoretical explanation which is unusual in social movement studies."
+    text: "How do grievances lead to grassroots mobilisation? This excellent book offers a new theoretical explanation which is unusual in social movement studies: there is a fundamental \"logic of care\" when solidarity early-risers politicise the grievances of those more affected by social injustice, and mobilise together. The case of the anti-home evictions struggles in Spain, led by the PAH (Platform for People Affected by Mortgages) provides a solid empirical ground for this argument. This book also helps understand how the PAH overcame the risks of being a mere assistance-based or self-help organisation, with an exemplar autonomous and caring way of organising. And they impressively did so in the midst of a dramatic wave of housing dispossession for the impoverished working class, while facing brutal post-2008 austerity policies. A must-read for housing and social movement scholars and activists!"
     who: Miguel A. Martínez
     role: Professor in Sociology, Institute for Housing and Urban Research, Uppsala University
-  - text: "Felipe G. Santos has written a compelling account of the ways in which Platform for those Affected by Mortgages (PAH)—a highly impactful social movement in Spain—organizes for successful contentious politics through care. As a participant observer, he shows how different forms of care help to transform \"debtors of good faith\" from their initial grievances to solidarity. This is one of the best books I have read about how caring makes social movements successful."
+  - quote: "This is one of the best books I have read about how caring makes social movements successful."
+    text: "Felipe G. Santos has written a compelling account of the ways in which Platform for those Affected by Mortgages (PAH)—a highly impactful social movement in Spain—organizes for successful contentious politics through care. As a participant observer, he shows how different forms of care help to transform \"debtors of good faith\" from their initial grievances to solidarity. This is one of the best books I have read about how caring makes social movements successful."
     who: Joan C. Tronto
     role: Professor Emerita, University of Minnesota
     role_extra_html: author of <em>Moral Boundaries</em> and <em>Caring Democracy</em>
@@ -49,7 +53,9 @@ labels:
   publisher: {en: Publisher, es: Editorial}
   print: {en: ISBN (print), es: ISBN (impreso)}
   ebook: {en: ISBN (eBook), es: ISBN (eBook)}
-  publisher_page: {en: View on the publisher's site →, es: Ver en la web de la editorial →}
+  publisher_page: {en: View on the publisher's site, es: Ver en la web de la editorial}
+  download: {en: Download PDF, es: Descargar PDF}
+  full_text: {en: Full text, es: Texto completo}
 # Highlight block (homepage, _includes/book-card.html).
 # The quote is shown only on the homepage, in English on both pages (a sentence from the endorsement by Joan C. Tronto above).
 # `who` names the endorsement above whose `who` and `role` give the attribution line.

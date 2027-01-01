@@ -28,12 +28,10 @@ jsonld: person
         </div>
 
         <div class="hero-bio">
-          <p class="hero-bio__text">
-            {{ profile.intro_es }}
-          </p>
-          <p class="hero-bio__text">
-            {% include current-post.html %}
-          </p>
+          <p class="hero-bio__text">{{ profile.home_posts_es }}</p>
+          <p class="hero-bio__text">{{ profile.home_lead_es }}</p>
+          <p class="hero-bio__text">{{ profile.home_text_es }}</p>
+          <p class="hero-bio__text">{{ profile.home_project_es }}</p>
         </div>
 
         <aside class="hero-news" aria-label="{{ I.news_label[L] }}">

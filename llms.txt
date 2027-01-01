@@ -11,6 +11,8 @@ lang: en
 
 > {{ profile.description_en }}
 
+{{ profile.description_es }}
+
 Also published as: {{ profile.name_variants | join: ", " }}.
 
 ## Main pages (English)

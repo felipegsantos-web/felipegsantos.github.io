@@ -1,14 +1,14 @@
-# CV page sections, in order. Source: Felipe's CV PDF (19 October 2026) and the fixed dates in profile.yml.
+# CV page sections, in order. Source: Felipe's CV PDF (January 2027) and the fixed dates in profile.yml.
 # `source: posts` takes the posts of that `status` from profile.yml; `source: projects` lists projects.yml (facts only).
 # Other sections list `entries`. Dates are `from` / `to` as YYYY-MM (no `to` = present), or a free `years` text.
 # A field without suffix applies to both languages; `field_en` / `field_es` override it. Inline HTML allowed.
 - id: current-position
-  title_en: Current Position
-  title_es: Puesto actual
+  title_en: Current positions
+  title_es: Puestos actuales
   source: posts
   status: current
 - id: past-experience
-  title_en: Past Experience
+  title_en: Past experience
   title_es: Experiencia previa
   source: posts
   status: past
@@ -31,9 +31,15 @@
     bullets_es:
     - "Tribunal de tesis: Béla Greskovits, Erin Jenne y Donatella della Porta"
 - id: awards
-  title_en: Awards and grants
-  title_es: Premios y ayudas
+  title_en: Fellowships and awards
+  title_es: Ayudas y premios
   entries:
+  - from: 2027-01
+    to: 2031-12
+    role_en: Ramón y Cajal Fellowship
+    role_es: Ayuda Ramón y Cajal
+    org_en: Spanish State Research Agency (Agencia Estatal de Investigación)
+    org_es: Agencia Estatal de Investigación
   - years: '2021'
     role_en: Young Scholar Award
     role_es: Premio Young Scholar
