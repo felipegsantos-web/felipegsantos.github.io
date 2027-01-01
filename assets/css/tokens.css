@@ -15,11 +15,17 @@
   --button: #FDB863;
   --button-text: #21163A;
 
-  --pad: 1.5rem;               /* side margin; from 900 px, see site.css */
+  /* Side margin. Wide windows: at least 3.5rem, and the page is 83rem wide at most */
+  --pad: 1.5rem;
+  /* Large titles */
   --size-xl: clamp(3.3125rem, 8.13vw, 7.3125rem);
-  --size-book: clamp(3.125rem, 7.57vw, 6.8125rem);
   --size-l: clamp(3.25rem, 5.5vw, 4.9375rem);
   --size-m: clamp(2.375rem, 3.34vw, 3rem);
+  /* 0 on phones, 1rem from 1181 px, and in between in proportion. A size that grows is calc(phones + difference * var(--grow)) */
+  --grow: clamp(0rem, (100vw - 26.875rem) / 46.9375, 1rem);
+}
+@media (min-width: 56.25em) {
+  :root { --pad: max(3.5rem, calc((100vw - 83rem) / 2)); }
 }
 
 /* Dark mode, on screens only: paper always gets the light colors */
