@@ -17,7 +17,8 @@ img { max-width: 100%; height: auto; }
 em { font-style: italic; }
 button, select { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 p, li, dd { text-wrap: pretty; }
-a { color: inherit; text-decoration: underline var(--accent) 1.5px; text-underline-offset: 0.19em; }
+/* the line under links: Safari does not read color and thickness inside `text-decoration` */
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.19em; }
 a:hover { color: var(--open); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .sr-only, .year.is-repeated { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -86,7 +87,7 @@ html:not(.js) .site-header { position: static; }
 .site-nav.is-open { display: flex; }
 .site-nav ul, .site-nav li { display: contents; }
 .site-nav a { text-decoration: none; font-size: 1.6875rem; font-weight: 600; letter-spacing: -0.018em; padding: 0.4375rem 0; }
-.site-nav a[aria-current] { text-decoration: underline var(--accent) 3px; text-underline-offset: 0.4em; }
+.site-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 0.4em; }
 @media (max-width: 21.5625em) {
   .header-tools { gap: 0; }
   .lang { min-width: 1.75rem; }
@@ -174,7 +175,7 @@ figcaption span { white-space: nowrap; }
 
 /* ---------- themes: the whole card is the link, and the name of the theme carries it ---------- */
 .theme-card, .theme-link { position: relative; }
-.theme-name a { text-decoration: underline var(--quiet) max(1.5px, 0.032em); text-underline-offset: 0.1em; }
+.theme-name a { text-decoration-color: var(--quiet); text-decoration-thickness: max(1.5px, 0.032em); text-underline-offset: 0.1em; }
 .theme-name a:after { content: ''; position: absolute; inset: -0.625rem; }
 :is(.theme-card, .theme-link):hover .theme-name a { color: var(--open); text-decoration-color: var(--accent); }
 /* on the homepage: six cells, the title and five drawings */
@@ -216,7 +217,7 @@ figcaption span { white-space: nowrap; }
 
 /* ---------- rows: publications, projects and media ---------- */
 .work, .media-item { border-top: 1px solid var(--rule); padding: 1.125rem 0 1.25rem; display: grid; gap: 0.5rem; }
-.row-title a { text-decoration: underline var(--quiet) 1px; }
+.row-title a { text-decoration-color: var(--quiet); text-decoration-thickness: 1px; }
 .row-title a:hover { text-decoration-color: var(--accent); }
 .work__venue, .work__version, .work__links p { color: var(--muted); }
 .work__version { margin-top: 0.25rem; }
@@ -285,7 +286,10 @@ figcaption span { white-space: nowrap; }
 .filter > div { display: flex; flex-wrap: wrap; gap: 0 calc(1.375rem + 0.375 * var(--grow)); }
 .filter button { min-height: 2.75rem; }
 .filter button:hover { color: var(--open); }
-.filter [aria-pressed='true'], .filter-select.is-on select { color: var(--ink); font-weight: 700; text-decoration: underline var(--accent) 3px; text-underline-offset: 0.4em; }
+.filter [aria-pressed='true'], .filter-select.is-on select {
+  color: var(--ink); font-weight: 700;
+  text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 0.4em;
+}
 .filter__label, .filter--theme { display: none; }
 .filter-select { position: relative; width: max-content; max-width: 100%; }
 .filter-select select { appearance: none; field-sizing: content; max-width: 100%; height: 2.75rem; padding: 0 1.625rem 0 0; text-overflow: ellipsis; }
@@ -308,7 +312,7 @@ figcaption span { white-space: nowrap; }
 .theme-link .drawing { max-width: 16.25rem; }
 .theme-row li { font-size: calc(1.25rem + 0.1875 * var(--grow)); line-height: 1.28; letter-spacing: -0.01em; }
 .theme-row li + li { margin-top: 0.8125rem; }
-.theme-row li a { text-decoration: underline var(--quiet) 1px; }
+.theme-row li a { text-decoration-color: var(--quiet); text-decoration-thickness: 1px; }
 .theme-row li a:hover { text-decoration-color: var(--accent); }
 @media (min-width: 47.5625em) {
   .theme-link { grid-template-columns: 12.5rem minmax(0, 1fr); gap: 2.5rem; align-items: center; }
