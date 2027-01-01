@@ -5,6 +5,7 @@
   <div class="filter" role="group" aria-label="{{ I.filter_media_label[L] }}">
     <div><button type="button" data-filter="all" aria-pressed="true">{{ I.media_filter_all[L] }}</button>{% for r in I.media_role %}<button type="button" data-filter="{{ r[0] }}" aria-pressed="false">{{ r[1].filter[L] }}</button>{% endfor %}</div>
   </div>
+  <p class="sr-only filter-count" role="status" data-one="{{ I.media_count.one[L] }}" data-other="{{ I.media_count.other[L] }}"></p>
   <div class="list" data-list>
     {%- assign previous = "" %}
     {%- for m in site.data.media %}

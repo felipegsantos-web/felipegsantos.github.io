@@ -29,7 +29,8 @@
     <p class="work__venue"{{ venue_lang }}>{{ venue }}</p>
     {%- endif %}
     {%- if chapter %}
-    <p class="work__version"{% if include.theme %} id="pub-{{ chapter.id }}"{% endif %}>{{ I.also_chapter[L] }} <em{% if chapter.lang != L %} lang="{{ chapter.lang }}"{% endif %}>{{ chapter.book_title }}</em> ({{ chapter.publisher }}, {{ chapter.year }}): <a href="{{ chapter.pdf }}" download data-goatcounter-click="pdf-{{ chapter.id }}">{{ I.pdf_label[L] }}{{ sr_title }}</a>, <a href="https://doi.org/{{ chapter.doi }}" target="_blank" rel="noopener">DOI{{ sr_title }}</a></p>
+    {%- capture sr_book %}<span class="sr-only"{% if chapter.lang != L %} lang="{{ chapter.lang }}"{% endif %}>: {{ chapter.book_title }}</span>{% endcapture %}
+    <p class="work__version"{% if include.theme %} id="pub-{{ chapter.id }}"{% endif %}>{{ I.also_chapter[L] }} <em{% if chapter.lang != L %} lang="{{ chapter.lang }}"{% endif %}>{{ chapter.book_title }}</em> ({{ chapter.publisher }}, {{ chapter.year }}): <a href="{{ chapter.pdf }}" download data-goatcounter-click="pdf-{{ chapter.id }}">{{ I.pdf_label[L] }}{{ sr_book }}</a>, <a href="https://doi.org/{{ chapter.doi }}" target="_blank" rel="noopener" data-goatcounter-click="publication-{{ chapter.id }}">DOI{{ sr_book }}</a></p>
     {%- endif %}
     {%- if pub.version_of %}
     {%- assign article = site.data.publications | where: "id", pub.version_of | first %}
@@ -44,7 +45,7 @@
     <a href="{{ pub.oa_url }}" target="_blank" rel="noopener" data-goatcounter-click="open-access-{{ pub.id }}">{{ I.open_access_label[L] }}{{ sr_title }}</a>
     {%- endif %}
     {%- if pub.doi %}
-    <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener">DOI{{ sr_title }}</a>
+    <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener" data-goatcounter-click="publication-{{ pub.id }}">DOI{{ sr_title }}</a>
     {%- endif %}
     {%- if pub.page %}
     {%- assign pubs_nav = I.nav | where: "key", "publications" | first %}

@@ -10,7 +10,7 @@
   <div class="work__links">
     <p>{{ p[k_tag] }}</p>
     {%- if p.url %}
-    <a href="{{ p.url }}" target="_blank" rel="noopener" data-goatcounter-click="project-{{ p.id }}">{{ I.project_link[link_kind][L] }}</a>
+    <a href="{{ p.url }}" target="_blank" rel="noopener" data-goatcounter-click="project-{{ p.id }}">{{ I.project_link[link_kind][L] }}<span class="sr-only">: {{ p.name }}</span></a>
     {%- endif %}
     <button class="toggle" type="button" aria-expanded="false" aria-controls="summary-{{ p.id }}" aria-label="{{ I.summary_label[L] }}: {{ p.name }}">{{ I.summary_label[L] }}</button>
   </div>

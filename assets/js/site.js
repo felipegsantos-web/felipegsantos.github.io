@@ -5,10 +5,11 @@
   const $ = (selector, from = document) => from.querySelector(selector);
   const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
 
-  /* ---------- language: remember the choice for the redirect at / ---------- */
+  /* ---------- language: remember the choice for the redirect at /, and go to the same place of the page ---------- */
   $$('[data-lang-btn]').forEach((a) =>
     a.addEventListener('click', () => {
       document.cookie = `site_lang=${a.dataset.langBtn};max-age=31536000;path=/;SameSite=Lax`;
+      a.hash = location.hash;
     })
   );
 
@@ -63,6 +64,10 @@
         menu.focus();
       }
     });
+    // the keyboard has moved on into the page, which the open menu would cover
+    document.addEventListener('keyup', (e) => {
+      if (e.key === 'Tab' && isOpen() && !header.contains(document.activeElement)) setMenu(false);
+    });
     matchMedia('(min-width: 47.5625em)').addEventListener('change', () => setMenu(false));
   }
 
@@ -115,6 +120,12 @@
       target.scrollIntoView();
     };
     addEventListener('hashchange', reveal);
+    /* back on the page: the browser may have put the chosen theme back in the menu */
+    addEventListener('pageshow', () => {
+      if (!themes || themes.value === 'all') return;
+      filter(themes.value, false);
+      reveal();
+    });
     document.addEventListener('click', (e) => {
       if (e.target.closest('a[href^="#"]')) setTimeout(reveal);
     });

@@ -99,6 +99,10 @@ theme_publications_heading: {en: Publications on this theme, es: Publicaciones s
 # ---------- media ----------
 filter_media_label: {en: Filter media, es: Filtrar medios}
 media_filter_all: {en: All, es: Todos}
+# Read by screen readers after a filter is used: "7 results".
+media_count:
+  one: {en: result, es: resultado}
+  other: {en: results, es: resultados}
 # Roles in media.yml. `label` heads each item; `filter` is the button text.
 media_role:
   quoted: {label: {en: Quoted in, es: Citado en}, filter: {en: Quoted in, es: Citado en}}

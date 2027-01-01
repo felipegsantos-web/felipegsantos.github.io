@@ -10,7 +10,7 @@
   <div class="project__text">
     <p>{{ p[k_desc] }}</p>
     {%- if p.url %}
-    <p><a class="button" href="{{ p.url }}" target="_blank" rel="noopener" data-goatcounter-click="project-{{ p.id }}">{{ I.project_link[link_kind][L] }}</a></p>
+    <p><a class="button" href="{{ p.url }}" target="_blank" rel="noopener" data-goatcounter-click="project-{{ p.id }}">{{ I.project_link[link_kind][L] }}<span class="sr-only">: {{ p.name }}</span></a></p>
     {%- endif %}
   </div>
   <dl>
