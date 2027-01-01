@@ -13,7 +13,7 @@ def main():
         works = yaml.safe_load(f)
     for i, w in enumerate(works, 1):
         kind = w["type"]
-        if kind in ("article", "profile"):
+        if kind == "article":
             source = w["venue"]
         else:
             source = w.get("book_title") or w["venue"]

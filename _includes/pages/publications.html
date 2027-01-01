@@ -1,0 +1,9 @@
+{%- include vars.html %}
+<main class="page-publications" id="main-content">
+  <div class="page-head"><h1 class="page-title">{{ page.heading }}</h1><p class="intro">{{ page.intro }}</p></div>
+  {% include filters-publications.html %}
+  <h2 class="sr-only">{{ I.publications_heading[L] }}</h2>
+  <div class="list" data-list>
+    {%- include work-list.html %}
+  </div>
+</main>

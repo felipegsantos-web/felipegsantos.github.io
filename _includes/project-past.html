@@ -1,0 +1,17 @@
+{%- comment -%}A past project (`p`), in one row: years, name, official title, funder, link; the description opens with the Summary button.{%- endcomment -%}
+{%- include vars.html -%}
+{%- assign p = include.p -%}
+{%- assign k_tag = "tag_" | append: L -%}{%- assign k_desc = "description_" | append: L -%}
+{%- assign link_kind = p.url_label | default: "website" -%}
+<article class="work project-row" id="project-{{ p.id }}">
+  <p class="year">{% include years.html value=p.years %}</p>
+  <div class="row-main"><h4>{{ p.name }}</h4><p>{{ p.title | escape }}</p></div>
+  <div class="work__links">
+    <p>{{ p[k_tag] }}</p>
+    {%- if p.url %}
+    <a href="{{ p.url }}" target="_blank" rel="noopener" data-goatcounter-click="project-{{ p.id }}">{{ I.project_link[link_kind][L] }}</a>
+    {%- endif %}
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="summary-{{ p.id }}" aria-label="{{ I.summary_label[L] }}: {{ p.name }}">{{ I.summary_label[L] }}</button>
+  </div>
+  <div class="summary fold" id="summary-{{ p.id }}"><p>{{ p[k_desc] }}</p></div>
+</article>

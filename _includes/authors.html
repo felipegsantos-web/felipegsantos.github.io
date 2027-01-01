@@ -1,14 +1,11 @@
 {%- comment -%}
-  Author line. `names` = list of names; `edited` = true adds "(eds.)".
-  The site owner is highlighted (a <span class="pub-entry__me"> or, with `strong=true`, a <strong>).
+  Author line. `names` = list of names; `edited` = true adds "(eds.)". The site owner is in bold, with the name as printed in the work.
   English: "A and B", "A, B, and C". Spanish: "A y B", "A, B y C".
 {%- endcomment -%}
 {%- include vars.html -%}
 {%- assign n = include.names | size -%}
 {%- for a in include.names -%}
-  {%- if a == profile.name or profile.name_variants contains a -%}
-    {%- if include.strong -%}<strong>{{ a }}</strong>{%- else -%}<span class='pub-entry__me'>{{ a }}</span>{%- endif -%}
-  {%- else -%}{{ a }}{%- endif -%}
+  {%- if a == profile.name or profile.name_variants contains a -%}<b>{{ a }}</b>{%- else -%}{{ a }}{%- endif -%}
   {%- unless forloop.last -%}
     {%- assign left = n | minus: forloop.index -%}
     {%- if left > 1 -%}{{ ', ' }}

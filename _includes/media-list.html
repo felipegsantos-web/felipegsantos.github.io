@@ -1,5 +1,0 @@
-{%- comment -%}Media items from media.yml. The headline is never translated; every item shows its summary in the page language (`summary_en` / `summary_es`), whatever the language of the piece.{%- endcomment -%}
-{%- include vars.html -%}
-{%- for m in site.data.media -%}
-{%- include media-item.html m=m -%}
-{% endfor -%}

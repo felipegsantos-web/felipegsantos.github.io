@@ -1,0 +1,16 @@
+{%- comment -%}
+  Publications by year, newest first; within a year, in the order of publications.yml. All of them, or those of one theme when `theme_slug` is given:
+  there, a chapter with `version_of` shows only as a line under its article.
+{%- endcomment -%}
+{%- assign works = site.data.publications -%}
+{%- if include.theme_slug -%}{%- assign works = works | where_exp: "p", "p.themes contains include.theme_slug" | where_exp: "p", "p.version_of == nil" -%}{%- endif -%}
+{%- assign years = works | map: "year" | uniq | sort | reverse -%}
+{%- assign previous = 0 -%}
+{%- for y in years -%}
+{%- for pub in works -%}
+{%- if pub.year == y -%}
+{% include work.html pub=pub previous=previous %}
+{% unless pub.version_of %}{% assign previous = y %}{% endunless -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}

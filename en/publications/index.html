@@ -3,42 +3,9 @@ layout: default
 lang: en
 ref: publications
 title: "Publications · Felipe G. Santos"
-description: "Full list of publications by Felipe G. Santos: books, journal articles, and book chapters, organized by research theme."
+description: "All publications by Felipe G. Santos, most recent first: books, journal articles and book chapters, with summaries and PDFs."
 jsonld: publications
-jsonld_description: "Books, journal articles, and book chapters by Felipe G. Santos."
+heading: "Publications"
+intro: "All my publications, most recent first. Filter them by type or theme."
 ---
-{% include vars.html %}
-<main id="main-content">
-  <div class="container">
-    <div class="page-header">
-      <h1 class="page-title">Publications</h1>
-      <p class="page-intro">Explore my research by theme, or browse the full publication list.</p>
-    </div>
-
-    <!-- View toggle: by-theme vs flat list -->
-    <div class="pub-view-toggle" role="group" aria-label="{{ I.view_mode_label[L] }}">
-      <button class="view-btn active" data-view="theme" aria-pressed="true">{{ I.view_themes[L] }}</button>
-      <button class="view-btn" data-view="list" aria-pressed="false">{{ I.view_list[L] }}</button>
-    </div>
-
-    <!-- THEME OVERVIEW VIEW -->
-    <div id="view-theme">
-      <section id="themes-overview" aria-labelledby="themes-overview-h" class="mb-sp12">
-        <h2 class="section-heading sr-only" id="themes-overview-h">{{ I.view_themes[L] }}</h2>
-        <div class="theme-entry-grid mt-sp6">
-          {% include theme-cards.html %}
-        </div>
-      </section>
-    </div>
-
-    <!-- FLAT LIST VIEW (hidden by default) -->
-    <div id="view-list" hidden>
-      <h2 class="sr-only">{{ I.view_list[L] }}</h2>
-      {% include pub-filters.html %}
-      <div class="pub-list" id="pub-list">
-        {% include pub-list.html %}
-      </div>
-    </div>
-
-  </div>
-</main>
+{% include pages/publications.html %}

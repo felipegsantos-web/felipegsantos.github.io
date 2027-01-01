@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Check _data/theme-answers.yml: lead paragraphs of 120 to 180 words, 2 or 3 questions of 2 to 4 sentences, every link to a publication of the theme
-that is listed in `sources`, no dashes, no excluded vocabulary. Usage: python3 scripts/check_theme_answers.py [--table]"""
+"""Check _data/theme-answers.yml: 2 or 3 questions per theme; answers of 30 to 120 words, in plain text; a note under each answer that links
+every publication in `sources`, and no other; every publication belongs to the theme; no dashes, no excluded vocabulary.
+Usage: python3 scripts/check_theme_answers.py [--table]"""
 import re
 import sys
 from pathlib import Path
@@ -11,57 +12,44 @@ ROOT = Path(__file__).resolve().parent.parent
 answers = yaml.safe_load((ROOT / "_data/theme-answers.yml").read_text(encoding="utf-8"))
 pubs = {p["id"]: p for p in yaml.safe_load((ROOT / "_data/publications.yml").read_text(encoding="utf-8"))}
 themes = [t["slug"] for t in yaml.safe_load((ROOT / "_data/themes.yml").read_text(encoding="utf-8"))]
-BANNED = re.compile(r"[–—]|\b(first|leading|pioneering|extrema derecha|derecha radical|radical right)\b", re.I)
+BANNED = re.compile(r"[–—]|\b(leading|pioneering|extrema derecha|derecha radical|radical right)\b", re.I)
 
 
 def text(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html)).strip()
 
 
-def sentences(t):
-    t = re.sub(r"\b(Santos|Geva|Mikola|Dr|vs|etc)\.", r"\1", t)
-    return [s for s in re.split(r"(?<=[.?!])\s+(?=[A-ZÁÉÍÓÚ¿¡<])", t) if s]
-
-
 errors = []
+if sorted(answers) != sorted(themes):
+    errors.append(f"themes in theme-answers.yml {sorted(answers)} do not match themes.yml {sorted(themes)}")
 for slug in themes:
-    a = answers[slug]
-    theme_pubs = {p for p, v in pubs.items() if slug in v["themes"]}
-    texts = []
-    for lang in ("en", "es"):
-        intro = a[f"intro_{lang}"]
-        n = len(text(intro).split())
-        if not 120 <= n <= 180:
-            errors.append(f"{slug}/{lang}: lead has {n} words")
-        texts.append(intro)
-        if not 2 <= len(a["questions"]) <= 3:
-            errors.append(f"{slug}: {len(a['questions'])} questions")
-        for q in a["questions"]:
-            ans = q[f"a_{lang}"]
-            ns = len(sentences(text(ans)))
-            if not 2 <= ns <= 4:
-                errors.append(f"{slug}/{lang}: '{q['q_' + lang]}' has {ns} sentences")
-            if not q[f"q_{lang}"].endswith("?"):
-                errors.append(f"{slug}/{lang}: heading is not a question")
-            texts += [ans, q[f"q_{lang}"]]
-            for pid in re.findall(r'href="#pub-([^"]+)"', ans):
-                if pid not in q["sources"]:
-                    errors.append(f"{slug}: link to {pid} not in the sources of '{q['q_en']}'")
-    for t in texts:
-        for pid in re.findall(r'href="#pub-([^"]+)"', t):
-            if pid not in theme_pubs:
+    questions = answers[slug]["questions"]
+    if not 2 <= len(questions) <= 3:
+        errors.append(f"{slug}: {len(questions)} questions")
+    for q in questions:
+        for pid in q["sources"]:
+            if slug not in pubs.get(pid, {}).get("themes", []):
                 errors.append(f"{slug}: {pid} is not a publication of this theme")
-            if pid not in pubs:
-                errors.append(f"{slug}: unknown {pid}")
-        if BANNED.search(text(t)):
-            errors.append(f"{slug}: banned wording in: {text(t)[:60]}")
+        for lang in ("en", "es"):
+            where = f"{slug}/{lang}: '{q['q_' + lang]}'"
+            if not q[f"q_{lang}"].endswith("?"):
+                errors.append(f"{where} is not a question")
+            n = len(text(q[f"a_{lang}"]).split())
+            if not 30 <= n <= 120:
+                errors.append(f"{where}: answer has {n} words")
+            if "<" in q[f"a_{lang}"]:
+                errors.append(f"{where}: answer has HTML")
+            linked = re.findall(r'href="#pub-([^"]+)"', q[f"note_{lang}"])
+            if sorted(linked) != sorted(q["sources"]):
+                errors.append(f"{where}: note links {linked}, sources are {q['sources']}")
+            for k in ("q_", "a_", "note_"):
+                if BANNED.search(text(q[k + lang])):
+                    errors.append(f"{where}: dash or excluded wording in {k}{lang}")
 for e in errors:
     print("ERROR", e)
 if "--table" in sys.argv:
     for slug in themes:
-        a = answers[slug]
-        print(f"| {slug} | lead | " + ", ".join(sorted(set(re.findall(r'#pub-([^"]+)', a['intro_en'])))) + " |")
-        for q in a["questions"]:
+        for q in answers[slug]["questions"]:
             print(f"| {slug} | {q['q_en']} | " + ", ".join(q["sources"]) + " |")
-print(f"{len(errors)} problems")
+print(f"{sum(len(answers[s]['questions']) for s in themes)} questions checked, {len(errors)} problems")
 sys.exit(1 if errors else 0)

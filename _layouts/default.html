@@ -7,7 +7,7 @@
 {%- include header.html %}
 {{ content }}
 {%- include footer.html %}
-<script src="{{ rel }}assets/js/site.js"></script>
+<script src="{{ rel }}assets/js/site.js?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>
 <script data-goatcounter="https://felipegsantos.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // axe over every page of a built site (both languages), in both themes and at two viewport widths.
-// Also opens the mobile menu and the list view of the publications page. Fails on any WCAG 2.2 AA
+// Also opens the menu on phones, every folded text, and the chapters filter of the publications page. Fails on any WCAG 2.2 AA
 // violation, and on two things axe leaves to best practice: exactly one h1 per page with no skipped
 // heading level, and a visible focus indicator on every focusable element.
 // Usage: node axe.mjs ../../_site
@@ -105,8 +105,10 @@ for (const theme of ["light", "dark"]) {
     for (const url of pages) {
       const target = url;
       const states = [["", null]];
-      if (url.match(/^\/(en\/publications|es\/publicaciones)\/$/)) states.push([" (list view)", async () => { await page.click('[data-view="list"]'); }]);
-      if (width === 375 && url.match(/^\/(en|es)\/$/)) states.push([" (mobile menu open)", async () => { await page.click(".mobile-menu-btn"); }]);
+      const has = (file) => fs.readFileSync(path.join(root, url, url.endsWith(".html") ? "" : "index.html"), "utf8").includes(file);
+      if (has('class="toggle"')) states.push([" (folded texts open)", async () => { await page.evaluate(() => document.querySelectorAll(".toggle").forEach((b) => b.click())); }]);
+      if (has('data-filter="chapter"')) states.push([" (chapters)", async () => { await page.click('[data-filter="chapter"]'); }]);
+      if (width === 375 && url.match(/^\/(en|es)\/$/)) states.push([" (menu open)", async () => { await page.click(".menu-button"); }]);
       for (const [label, setup] of states) {
         await page.goto(base + target, { waitUntil: "networkidle" });
         if (setup) await setup();

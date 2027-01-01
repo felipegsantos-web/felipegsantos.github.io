@@ -1,0 +1,15 @@
+{%- include vars.html %}
+<main class="page-media" id="main-content">
+  <div class="page-head"><h1 class="page-title">{{ page.heading }}</h1><p class="intro">{{ page.intro }}</p></div>
+  {% include for-media.html email=true %}
+  <div class="filter" role="group" aria-label="{{ I.filter_media_label[L] }}">
+    <div><button type="button" data-filter="all" aria-pressed="true">{{ I.media_filter_all[L] }}</button>{% for r in I.media_role %}<button type="button" data-filter="{{ r[0] }}" aria-pressed="false">{{ r[1].filter[L] }}</button>{% endfor %}</div>
+  </div>
+  <div class="list" data-list>
+    {%- assign previous = "" %}
+    {%- for m in site.data.media %}
+    {% include media-item.html m=m previous=previous %}
+    {%- assign previous = m.date | append: "" | slice: 0, 4 %}
+    {%- endfor %}
+  </div>
+</main>

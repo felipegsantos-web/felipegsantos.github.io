@@ -1,0 +1,35 @@
+{%- include vars.html -%}
+{%- assign theme = site.data.themes | where: "slug", page.theme | first -%}
+{%- assign k_name = "name_" | append: L -%}{%- assign k_summary = "summary_" | append: L -%}
+{%- assign k_q = "q_" | append: L -%}{%- assign k_a = "a_" | append: L -%}{%- assign k_note = "note_" | append: L -%}
+{%- assign research_nav = I.nav | where: "key", "research" | first %}
+<main class="page-theme" id="main-content">
+  <a class="back-link" href="{{ research_nav.url[L] }}">{{ I.back_to_research[L] }}</a>
+  <div class="theme-head">
+    <div><h1>{{ theme[k_name] }}</h1><p class="intro">{{ theme[k_summary] }}</p></div>
+    {% include drawings/{{ theme.slug }}.svg %}
+  </div>
+  <div class="answers">
+    {%- for qa in site.data.theme-answers[theme.slug].questions %}
+    {%- capture id %}q-{{ theme.slug }}-{{ forloop.index }}{% endcapture %}
+    <section id="{{ id }}" aria-labelledby="{{ id }}-h">
+      <h2 id="{{ id }}-h">{{ qa[k_q] }}</h2>
+      <div><p>{{ qa[k_a] }}</p><p class="answers__note">{{ qa[k_note] }}</p></div>
+    </section>
+    {%- endfor %}
+  </div>
+  <section class="theme-works" aria-labelledby="theme-works-heading">
+    <h2 class="title-m" id="theme-works-heading">{{ I.theme_publications_heading[L] }}</h2>
+    {%- include work-list.html theme_slug=theme.slug %}
+  </section>
+  <section class="other-themes" aria-labelledby="other-themes-heading">
+    <h2 class="title-m" id="other-themes-heading">{{ I.research_heading[L] }}</h2>
+    <div>
+      {%- for other in site.data.themes %}
+      {%- if other.slug != page.theme %}
+      {% include theme-card.html theme=other %}
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </section>
+</main>

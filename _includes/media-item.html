@@ -1,15 +1,15 @@
+{%- comment -%}One media piece (`m`). The headline is never translated; the summary is in the language of the page. `previous` is the year of the row above.{%- endcomment -%}
 {%- include vars.html -%}
 {%- assign m = include.m -%}
 {%- assign k_summary = "summary_" | append: L -%}
-<article class="media-entry" data-media="{{ m.role }}">
-      <div class="media-entry__meta-top">
-        <span class="media-entry__role">{{ I.media_role[m.role].label[L] }}</span>
-        <span class="media-entry__outlet">{{ m.outlet }}</span>
-        <abbr class="media-entry__lang" title="{{ I.lang_name[m.language] }}" lang="{{ m.language }}">{{ m.language | upcase }}</abbr>
-        <time class="media-entry__date" datetime="{{ m.date }}">{% include month-year.html date=m.date %}</time>
-      </div>
-      <h2 class="media-entry__title" lang="{{ m.language }}">
-        <a href="{{ m.url }}" target="_blank" rel="noopener" data-goatcounter-click="media-{{ m.id }}">{{ m.headline }}</a>
-      </h2>
-      <p class="media-entry__summary">{{ m[k_summary] }}</p>
-    </article>
+{%- assign date_parts = m.date | append: "" | split: "-" -%}
+{%- assign month_index = date_parts[1] | plus: 0 | minus: 1 -%}
+<article class="media-item" data-group="{{ m.role }}">
+  <p class="year{% if include.previous == date_parts[0] %} is-repeated{% endif %}">{{ date_parts[0] }}</p>
+  <div class="media-item__outlet"><p>{{ I.media_role[m.role].label[L] }}</p><p><b>{{ m.outlet }}</b></p><p><time datetime="{{ m.date }}">{{ I.month_names[L][month_index] }}<span class="sr-only"> {% if L == "es" %}de {% endif %}{{ date_parts[0] }}</span></time></p></div>
+  <div class="row-main">
+    <h2 class="row-title"{% if m.language != L %} lang="{{ m.language }}"{% endif %}><a href="{{ m.url | escape }}" target="_blank" rel="noopener" data-goatcounter-click="media-{{ m.id }}">{{ m.headline }}</a></h2>
+    <p>{{ m[k_summary] }}</p>
+  </div>
+  <abbr class="media-item__lang" title="{{ I.lang_name[m.language] }}" lang="{{ m.language }}">{{ m.language | upcase }}</abbr>
+</article>

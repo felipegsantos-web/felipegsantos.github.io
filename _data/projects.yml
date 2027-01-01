@@ -1,6 +1,6 @@
 # Projects (Research page and CV "Grants and projects"). In the order shown: current first, then past, newest first.
 # `status`: current | past.
-# Research page, current: name, years, official title, description, funder (from `tag_*`), coordination, partners, button to `url`.
+# Research page, current: name, years, official title, description, `funder`, `coordination`, `partners`, button to `url`.
 # Research page, past: name, years, official title, `tag_*`, link to `url`; the description opens with the Summary button.
 # CV: name, years, title and tag. No roles or grant numbers. Official titles keep their original spelling.
 # `url` is the project website. `url_label: report` is for a project without one: the link goes to a report and says so (i18n.yml).
@@ -11,6 +11,7 @@ projects:
   years: 2025-2027
   tag_en: Funded by Horizon Europe
   tag_es: Financiado por Horizon Europe
+  funder: Horizon Europe
   title: "Interfaces for Democratic Participation: Deliberation, Mobilization, and Contestation Since the Onset of the Covid-19 Pandemic"
   url: https://www.interfaced.eu/
   coordination: Dan Mercea, City St George's, University of London

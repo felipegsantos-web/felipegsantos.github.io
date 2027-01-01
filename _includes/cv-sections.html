@@ -1,26 +1,26 @@
+{%- comment -%}The sections of cv.yml. The posts come from profile.yml, the projects from projects.yml.{%- endcomment -%}
 {%- include vars.html -%}
 {%- assign k_title = "title_" | append: L -%}{%- assign k_years = "years_" | append: L -%}{%- assign k_role = "role_" | append: L -%}{%- assign k_org = "org_" | append: L -%}{%- assign k_detail = "detail_" | append: L -%}{%- assign k_bullets = "bullets_" | append: L -%}
-{%- assign k_dept = "department_" | append: L -%}{%- assign k_inst = "institution_" | append: L -%}
-{%- assign k_place = "place_" | append: L -%}{%- assign k_tag = "tag_" | append: L -%}
+{%- assign k_dept = "department_" | append: L -%}{%- assign k_inst = "institution_" | append: L -%}{%- assign k_place = "place_" | append: L -%}{%- assign k_tag = "tag_" | append: L -%}
 {%- for sec in site.data.cv %}
-        <section id="{{ sec.id }}" class="cv-section">
-          <h2 class="cv-section__heading">{{ sec[k_title] }}</h2>
-          <div class="cv-entries">
-            {%- if sec.source == "posts" %}
-            {%- assign posts = profile.posts | where: "status", sec.status %}
-            {%- for e in posts %}
-            <div class="cv-entry"><div class="cv-entry__years">{% include date-range.html from=e.from to=e.to %}</div><div class="cv-entry__body"><p class="cv-entry__role">{{ e[k_role] }}</p><p class="cv-entry__org">{{ e[k_dept] | default: e.department_en }}, {{ e[k_inst] | default: e.institution }}, {{ e[k_place] }}</p></div></div>
-            {%- endfor %}
-            {%- elsif sec.source == "projects" %}
-            {%- for p in site.data.projects.projects %}
-            <div class="cv-entry"><div class="cv-entry__years">{% include years.html value=p.years %}</div><div class="cv-entry__body"><p class="cv-entry__role">{{ p.name }} <span class="project-card__funder">{{ p[k_tag] }}</span></p><p class="cv-entry__org">{{ p.title | escape }}</p></div></div>
-            {%- endfor %}
-            {%- else %}
-            {%- for e in sec.entries %}
-            {%- assign bullets = e[k_bullets] %}
-            <div class="cv-entry"><div class="cv-entry__years">{% if e.from %}{% include date-range.html from=e.from to=e.to %}{% else %}{{ e[k_years] | default: e.years }}{% endif %}</div><div class="cv-entry__body"><p class="cv-entry__role">{{ e[k_role] | default: e.role }}</p>{% assign org = e[k_org] | default: e.org %}{% if org %}<p class="cv-entry__org">{{ org }}</p>{% endif %}{% assign detail = e[k_detail] | default: e.detail %}{% if detail %}<p class="cv-entry__detail">{{ detail }}</p>{% endif %}{% if bullets %}<ul class="cv-list">{% for b in bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}</div></div>
-            {%- endfor %}
-            {%- endif %}
-          </div>
-        </section>
-{% endfor -%}
+<section id="{{ sec.id }}"{% if sec.source == "posts" %} class="cv-jobs"{% endif %} aria-labelledby="{{ sec.id }}-heading">
+  <h2 class="title-m" id="{{ sec.id }}-heading">{{ sec[k_title] }}</h2>
+  <ul>
+    {%- if sec.source == "posts" %}
+    {%- assign posts = profile.posts | where: "status", sec.status %}
+    {%- for e in posts %}
+    <li><span>{% include date-range.html from=e.from to=e.to %}</span><div><h3 class="row-title">{{ e[k_role] }}</h3><p>{{ e[k_dept] | default: e.department_en }}, {{ e[k_inst] | default: e.institution }}, {{ e[k_place] }}</p></div></li>
+    {%- endfor %}
+    {%- elsif sec.source == "projects" %}
+    {%- for p in site.data.projects.projects %}
+    <li><span>{% include years.html value=p.years %}</span><div><h3 class="row-title">{{ p.name }}</h3><p>{{ p.title | escape }}</p><p class="funder">{{ p[k_tag] }}</p></div></li>
+    {%- endfor %}
+    {%- else %}
+    {%- for e in sec.entries %}
+    {%- assign org = e[k_org] | default: e.org %}{% assign detail = e[k_detail] | default: e.detail %}{% assign bullets = e[k_bullets] %}
+    <li><span>{% if e.from %}{% include date-range.html from=e.from to=e.to %}{% else %}{{ e[k_years] | default: e.years }}{% endif %}</span><div><h3 class="row-title">{{ e[k_role] | default: e.role }}</h3>{% if org %}<p>{{ org }}</p>{% endif %}{% if detail %}<p>{{ detail }}</p>{% endif %}{% for b in bullets %}<p>{{ b }}</p>{% endfor %}</div></li>
+    {%- endfor %}
+    {%- endif %}
+  </ul>
+</section>
+{%- endfor %}

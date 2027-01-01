@@ -2,14 +2,11 @@
 layout: null
 ---
 {%- assign profile = site.data.profile -%}
-{%- assign scholar = profile.profiles | where: "id", "scholar" | first -%}
-{%- assign orcid = profile.profiles | where: "id", "orcid" | first -%}
-{%- assign rg = profile.profiles | where: "id", "researchgate" | first -%}
-{%- assign li = profile.profiles | where: "id", "linkedin" | first -%}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>!function(r){var t;try{t=localStorage.getItem('site-theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ profile.name }}</title>
 <meta name="description" content="{{ profile.meta_description_en }}">
@@ -18,66 +15,19 @@ layout: null
 <link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
 <link rel="alternate" hreflang="es" href="{{ site.url }}/es/">
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}/en/">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
-<link rel="icon" type="image/png" href="assets/favicon.png?v=2" sizes="32x32">
-<link rel="preload" href="assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/playfair-display-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20261023">
-<style>
-  /* Dark values of assets/css/tokens.css, applied by the system setting (this page has no theme toggle) */
-  @media (prefers-color-scheme:dark){:root{
-    --bg:#1C1815;--bg-alt:#231E1A;--bg-card:#2A2420;
-    --text:#EDE6D8;--text-secondary:#B8AC9C;--text-muted:#9D9284;--text-inv:#1A1410;
-    --accent:#D98967;--accent-hover:#E89068;--accent-soft:#482A1F;
-    --border:#3A322C;--border-strong:#5A4F44;--focus-ring:#E89068;
-    --shadow-md:0 4px 12px rgba(0,0,0,.35)}}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--font-body);background:var(--bg);color:var(--text);
-    display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem 1rem}
-  .root-card{max-width:600px;width:100%;background:var(--bg-card);border:1px solid var(--border);
-    border-radius:var(--r-lg);padding:2.5rem 2rem;text-align:center;box-shadow:var(--shadow-md)}
-  h1{font-family:var(--font-display);font-size:1.75rem;font-weight:700;margin-bottom:.5rem}
-  .role{font-size:.9rem;color:var(--text-secondary);margin-bottom:1.5rem}
-  .bio{font-size:.95rem;line-height:1.65;color:var(--text);margin-bottom:1rem}
-  nav{margin-top:1rem}
-  .lang-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
-  .lang-link{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.4rem;
-    border-radius:var(--r-md);font-size:.9rem;font-weight:600;text-decoration:none;
-    transition:background var(--ease),color var(--ease)}
-  .lang-link--en{background:var(--accent);color:var(--bg-card);border:1.5px solid var(--accent)}
-  .lang-link--en:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-  .lang-link--es{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
-  .lang-link--es:hover{background:var(--accent-soft)}
-  .lang-link:focus-visible,.profiles a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
-  .profiles{font-size:.8rem;color:var(--text-secondary)}
-  .profiles a{color:var(--text-secondary);text-decoration:none;border-bottom:1px dotted var(--text-secondary)}
-  .profiles a:hover{color:var(--accent)}
-</style>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=3" sizes="32x32">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css?v={{ site.time | date: '%Y%m%d%H%M' }}">
+<link rel="stylesheet" href="assets/css/site.css?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <script type="application/ld+json">{"@context": "https://schema.org", {% capture person_node %}{% include jsonld-person-node.html lang="en" %}{% endcapture %}{{ person_node | strip | remove_first: "{" }}</script>
 </head>
 <body>
-<main class="root-card">
-  <h1>{{ profile.name }}</h1>
-  {%- assign current_posts = profile.posts | where: "status", "current" %}
-  <p class="role">{% for p in current_posts %}{{ p.role_en }}, {{ p.institution_short }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
-  <p class="bio">{{ profile.bio_en }}</p>
-  <p class="bio" lang="es">{{ profile.bio_es }}</p>
-  <nav aria-label="Language selection">
-    <div class="lang-links">
-      <a href="/en/" class="lang-link lang-link--en" hreflang="en">
-        English site →
-      </a>
-      <a href="/es/" class="lang-link lang-link--es" hreflang="es">
-        Versión en español →
-      </a>
-    </div>
-  </nav>
-  <p class="profiles">
-    <a href="{{ scholar.url }}" rel="noopener" target="_blank">{{ scholar.label }}</a> ·
-    <a href="{{ rg.url }}" rel="noopener" target="_blank">{{ rg.label }}</a> ·
-    <a href="{{ orcid.url }}" rel="noopener" target="_blank">{{ orcid.label }}</a> ·
-    <a href="{{ li.url }}" rel="noopener" target="_blank">{{ li.label }}</a>
-  </p>
+<main class="page-root" id="main-content">
+  <h1 class="page-title">{{ profile.name }}</h1>
+  <div><p class="intro">{{ profile.bio_en }}</p><p><a class="button" href="/en/" hreflang="en">English site</a></p></div>
+  <div lang="es"><p class="intro">{{ profile.bio_es }}</p><p><a class="button" href="/es/" hreflang="es">Versión en español</a></p></div>
+  <ul class="profile-links" role="list">{% for p in profile.profiles %}{% if p.id != "email" %}<li><a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.label }}</a></li>{% endif %}{% endfor %}</ul>
 </main>
 <script src="assets/js/router.js"></script>
 </body>

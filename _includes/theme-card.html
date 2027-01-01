@@ -1,0 +1,14 @@
+{%- comment -%}
+  Drawing and name of one research theme (`theme`), with its sentence when `summary=true` (homepage). The whole card is the link: the name is the
+  <a>, and its ::after covers the card (site.css), so that the accessible name stays short.
+{%- endcomment -%}
+{%- include vars.html -%}
+{%- assign t = include.theme -%}
+{%- assign k_name = "name_" | append: L -%}{%- assign k_summary = "summary_" | append: L -%}
+<div class="theme-card">
+  {% include drawings/{{ t.slug }}.svg %}
+  <h3 class="theme-name"><a href="{{ I.theme_path[L] }}{{ t.slug }}/">{{ t[k_name] }}</a></h3>
+  {%- if include.summary %}
+  <p>{{ t[k_summary] }}</p>
+  {%- endif %}
+</div>

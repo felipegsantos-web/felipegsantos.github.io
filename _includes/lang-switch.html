@@ -4,8 +4,8 @@
 {%- for code in codes -%}
 {%- assign target = url_en -%}{%- if code == "es" -%}{%- assign target = url_es -%}{%- endif -%}
 {%- if code == L and page.bilingual != true -%}
-<span class="lang-toggle__btn active" aria-current="true">{{ code | upcase }}<span class="sr-only"> ({{ I.lang_name[code] }})</span></span>
+<span class="lang" aria-current="true">{{ code | upcase }}<span class="sr-only"> ({{ I.lang_name[code] }})</span></span>
 {%- else -%}
-<a href="{{ target }}" class="lang-toggle__btn" lang="{{ code }}" hreflang="{{ code }}" data-lang-btn="{{ code }}">{{ code | upcase }}<span class="sr-only"> ({{ I.lang_name[code] }})</span></a>
+<a class="lang" href="{{ target }}" lang="{{ code }}" hreflang="{{ code }}" data-lang-btn="{{ code }}">{{ code | upcase }}<span class="sr-only"> ({{ I.lang_name[code] }})</span></a>
 {%- endif -%}
 {%- endfor -%}

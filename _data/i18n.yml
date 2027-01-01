@@ -1,199 +1,115 @@
-# Interface strings. Every key has an `en` and an `es` value.
-skip_link:
-  en: Skip to main content
-  es: Ir al contenido principal
-logo_label:
-  en: Felipe G. Santos · Home
-  es: Felipe G. Santos · Inicio
-nav_label:
-  en: Main navigation
-  es: Navegación principal
-mobile_nav_label:
-  en: Mobile navigation
-  es: Navegación móvil
-lang_group_label:
-  en: Language selector
-  es: Selector de idioma
+# Interface strings. Every key has an `en` and an `es` value. Straight quotes: _plugins/typography.rb makes them curly in the built pages.
+skip_link: {en: Skip to main content, es: Ir al contenido principal}
+logo_label: {en: Felipe G. Santos · Home, es: Felipe G. Santos · Inicio}
+nav_label: {en: Main navigation, es: Navegación principal}
 # Language names are keyed by language code (not by page language): each is written in its own language.
-lang_name:
-  en: English
-  es: Español
-theme_to_dark_label:
-  en: Switch to dark mode
-  es: Cambiar a modo oscuro
-theme_to_light_label:
-  en: Switch to light mode
-  es: Cambiar a modo claro
-menu_open_label:
-  en: Open menu
-  es: Abrir menú
-menu_close_label:
-  en: Close menu
-  es: Cerrar menú
-# Footer line under the name: `footer_role`, then the `institution_short` of the current posts in profile.yml joined with `footer_joiner`.
-footer_role:
-  en: Political Sociologist
-  es: Sociólogo político
-footer_joiner:
-  en: "&amp;"
-  es: y
-profiles_label:
-  en: Academic profiles
-  es: Perfiles académicos
-# Main navigation, in order. `url` is per language. `key` is how templates look an item up.
+lang_name: {en: English, es: Español}
+theme_to_dark_label: {en: Switch to dark mode, es: Cambiar a modo oscuro}
+theme_to_light_label: {en: Switch to light mode, es: Cambiar a modo claro}
+menu_open_label: {en: Open menu, es: Abrir menú}
+menu_close_label: {en: Close menu, es: Cerrar menú}
+# Footer: name, `footer_role`, then the `institution_short` of the current posts in profile.yml joined with `footer_joiner`.
+footer_role: {en: Political sociologist, es: Sociólogo político}
+footer_joiner: {en: "&amp;", es: y}
+profiles_label: {en: Academic profiles, es: Perfiles académicos}
+# Main navigation, in order. `url` is per language. `key` is how templates look an item up. `description` is for llms.txt.
 nav:
   - key: research
     label: {en: Research, es: Investigación}
     url: {en: /en/research-projects/, es: /es/proyectos-investigacion/}
-    description: {en: "Funded research projects, current and past", es: "Proyectos de investigación financiados, en curso y anteriores"}
+    description: {en: "Five research themes with the questions behind them, and funded projects, current and past", es: "Cinco temas de investigación con sus preguntas, y proyectos financiados, en curso y anteriores"}
   - key: publications
     label: {en: Publications, es: Publicaciones}
     url: {en: /en/publications/, es: /es/publicaciones/}
-    description: {en: "Publications by research theme, with summaries", es: "Publicaciones por tema de investigación, con resúmenes"}
+    description: {en: "All publications, most recent first, with summaries and PDFs", es: "Todas las publicaciones, de la más reciente a la más antigua, con resúmenes y PDF"}
   - key: media
     label: {en: Media, es: Medios}
     url: {en: /en/media/, es: /es/medios/}
-    description: {en: "Press, radio, podcast and opinion coverage", es: "Prensa, radio, pódcast y artículos de opinión"}
+    description: {en: "Press, radio, television, podcasts and opinion articles", es: "Prensa, radio, televisión, pódcasts y artículos de opinión"}
   - key: cv
     label: {en: CV, es: CV}
     url: {en: /en/cv/, es: /es/cv/}
-    description: {en: "Curriculum vitae: posts, projects, education and awards", es: "Currículum: puestos, proyectos, formación y premios"}
+    description: {en: "Curriculum vitae: positions, projects, education, fellowships and awards", es: "Currículum: puestos, proyectos, formación, ayudas y premios"}
   - key: contact
     label: {en: Contact, es: Contacto}
     url: {en: /en/contact/, es: /es/contacto/}
-    description: {en: "Contact details", es: "Datos de contacto"}
-# Publications
+    description: {en: "Email, academic profiles and a short bio", es: "Correo electrónico, perfiles académicos y biografía breve"}
+# ---------- homepage and research ----------
+research_heading: {en: Research themes, es: Temas de investigación}
+projects_heading: {en: Projects, es: Proyectos}
+projects_intro: {en: "Funded research projects, current and past.", es: "Proyectos de investigación financiados, en curso y anteriores."}
+projects_current: {en: Current, es: En curso}
+projects_past: {en: Past, es: Anteriores}
+project_funding: {en: Funding, es: Financiación}
+project_coordination: {en: Coordination, es: Coordinación}
+project_partners: {en: Partners, es: Socios}
+# Text of the link to `url` in projects.yml: the website, or what `url_label` says.
+project_link:
+  website: {en: Project website, es: Web del proyecto}
+  report: {en: Report (in Romanian), es: Informe (en rumano)}
+# ---------- publications ----------
+publications_heading: {en: All publications, es: Todas las publicaciones}
 pub_type_label:
   book: {en: Book, es: Libro}
-  article: {en: Journal Article, es: Artículo}
-  chapter: {en: Book Chapter, es: Capítulo de libro}
-# Types whose badge text differs from their group's.
+  article: {en: Journal article, es: Artículo}
+  chapter: {en: Book chapter, es: Capítulo de libro}
+# Types whose label differs from their group's.
 pub_type_name:
-  profile: {en: Profile, es: Perfil}
   edited_volume: {en: Edited volume, es: Volumen colectivo}
-# Types that share the badge and the filter of another type.
+# The group of each type: it gives the label and the filter.
 pub_type_group:
   book: book
   edited_volume: book
   article: article
   chapter: chapter
   encyclopedia_entry: chapter
-  profile: article
-# Label of the section menu on the CV pages (phones).
-jump_to_section:
-  en: Jump to section
-  es: Ir a la sección
 # Articles without a volume yet: "Party Politics, online first."
-online_first:
-  en: online first
-  es: publicación anticipada en línea
-why_it_matters:
-  en: "Why it matters:"
-  es: "Por qué importa:"
-and_word:
-  en: and
-  es: y
-# "A version of the article published in Acta Politica (2025)." The link wraps `link`, the journal and the year.
+online_first: {en: online first, es: publicación anticipada en línea}
+# The button that opens a summary, and the last line of the summary.
+summary_label: {en: Summary, es: Resumen}
+why_it_matters: {en: "Why it matters:", es: "Por qué importa:"}
+pdf_label: {en: PDF, es: PDF}
+open_access_label: {en: Open access (PDF), es: Acceso abierto (PDF)}
+book_page_label: {en: About the book, es: Sobre el libro}
+# A chapter with `version_of` is one line under its article ("Also a chapter in Protest and Democracy (Routledge, 2025): PDF, DOI") and has a row
+# of its own only in the Chapters filter, with a line back to the article.
+also_chapter: {en: Also a chapter in, es: También es un capítulo de}
 version_of:
   before: {en: "A version of the ", es: "Versión del "}
   link: {en: article published in, es: artículo publicado en}
-book_page_label:
-  en: About the book →
-  es: Sobre el libro →
+and_word: {en: and, es: y}
 # English lists use a serial comma ("A, B, and C"); Spanish does not.
-serial_comma:
-  en: true
-  es: false
-eds_suffix:
-  en: (eds.)
-  es: (coords.)
-open_access_label:
-  en: Open access (PDF)
-  es: Acceso abierto (PDF)
-pdf_label:
-  published: {en: PDF, es: PDF}
-  accepted: {en: Accepted manuscript (PDF), es: Manuscrito aceptado (PDF)}
-oa_version_note:
-  accepted: {en: accepted version, es: versión aceptada}
-  published: {en: published version, es: versión publicada}
-theme_publications_heading:
-  en: Publications on this theme
-  es: Publicaciones sobre este tema
-view_mode_label:
-  en: View mode
-  es: Modo de vista
-view_themes:
-  en: Research Themes
-  es: Temas de investigación
-view_list:
-  en: All Publications
-  es: Todas las publicaciones
-filter_pubs_label:
-  en: Filter publications
-  es: Filtrar publicaciones
-filter_all:
-  en: All
-  es: Todo
-filter_books:
-  en: Books
-  es: Libros
-filter_articles:
-  en: Articles
-  es: Artículos
-filter_chapters:
-  en: Chapters
-  es: Capítulos
-theme_path:
-  en: /en/publications/theme/
-  es: /es/publicaciones/tema/
+serial_comma: {en: true, es: false}
+eds_suffix: {en: (eds.), es: (coords.)}
+filter_pubs_label: {en: Filter publications, es: Filtrar publicaciones}
+filter_type_label: {en: Type, es: Tipo}
+filter_theme_label: {en: Theme, es: Tema}
+filter_all: {en: All, es: Todo}
+filter_books: {en: Books, es: Libros}
+filter_articles: {en: Articles, es: Artículos}
+filter_chapters: {en: Chapters, es: Capítulos}
+# Read by screen readers after a filter is used: "15 publications".
 publication_count:
   one: {en: publication, es: publicación}
   other: {en: publications, es: publicaciones}
-back_to_publications:
-  en: ← All publications
-  es: ← Todas las publicaciones
-# Media
-filter_media_label:
-  en: Filter media
-  es: Filtrar medios
+# ---------- theme pages ----------
+theme_path: {en: /en/publications/theme/, es: /es/publicaciones/tema/}
+back_to_research: {en: All research themes, es: Todos los temas de investigación}
+theme_publications_heading: {en: Publications on this theme, es: Publicaciones sobre este tema}
+# ---------- media ----------
+filter_media_label: {en: Filter media, es: Filtrar medios}
+media_filter_all: {en: All, es: Todos}
 # Roles in media.yml. `label` heads each item; `filter` is the button text.
 media_role:
   quoted: {label: {en: Quoted in, es: Citado en}, filter: {en: Quoted in, es: Citado en}}
   guest: {label: {en: Guest on, es: Invitado en}, filter: {en: Guest on, es: Invitado en}}
   oped: {label: {en: Op-ed, es: Artículo de opinión}, filter: {en: Op-eds, es: Artículos de opinión}}
-# "April 2026" / "abril de 2026"; used for every date shown as month and year (media, news).
 month_names:
   en: [January, February, March, April, May, June, July, August, September, October, November, December]
   es: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
-month_year:
-  en: "%month% %year%"
-  es: "%month% de %year%"
-# Homepage
-news_type:
-  media: {en: Media, es: Medios}
-  publication: {en: Publication, es: Publicación}
-news_label:
-  en: Recent News
-  es: Últimas novedades
-news_heading:
-  en: Recent News
-  es: Últimas novedades
-research_heading:
-  en: Research themes
-  es: Temas de investigación
-# Research page and CV
-projects_current:
-  en: Current
-  es: En curso
-projects_past:
-  en: Past
-  es: Anteriores
-date_to:
-  en: to
-  es: a
-date_present:
-  en: present
-  es: la actualidad
-media_filter_all:
-  en: All
-  es: Todos
+# ---------- CV and contact ----------
+date_to: {en: to, es: a}
+date_present: {en: present, es: la actualidad}
+download_pdf: {en: Download PDF, es: Descargar PDF}
+for_media_heading: {en: For media, es: Para medios}
+short_bio_heading: {en: Short bio, es: Biografía breve}

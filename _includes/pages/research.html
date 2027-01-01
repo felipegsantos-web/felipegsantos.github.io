@@ -1,0 +1,34 @@
+{%- include vars.html -%}
+{%- assign k_name = "name_" | append: L -%}{%- assign k_q = "q_" | append: L -%}{%- assign k_intro = "research_intro_" | append: L %}
+<main class="page-research" id="main-content">
+  <div class="page-head"><h1 class="page-title">{{ page.heading }}</h1><p class="intro">{{ profile[k_intro] }}</p></div>
+  <div class="theme-rows">
+    {%- for theme in site.data.themes %}
+    {%- capture theme_url %}{{ I.theme_path[L] }}{{ theme.slug }}/{% endcapture %}
+    <section class="theme-row" aria-labelledby="theme-{{ theme.slug }}">
+      <div class="theme-link">
+        {% include drawings/{{ theme.slug }}.svg %}
+        <h2 class="theme-name" id="theme-{{ theme.slug }}"><a href="{{ theme_url }}">{{ theme[k_name] }}</a></h2>
+      </div>
+      <ul role="list">{% for qa in site.data.theme-answers[theme.slug].questions %}<li><a href="{{ theme_url }}#q-{{ theme.slug }}-{{ forloop.index }}">{{ qa[k_q] }}</a></li>{% endfor %}</ul>
+    </section>
+    {%- endfor %}
+  </div>
+  <section class="projects" aria-labelledby="projects-heading">
+    <div class="section-head"><h2 class="title-l" id="projects-heading">{{ I.projects_heading[L] }}</h2><p class="intro">{{ I.projects_intro[L] }}</p></div>
+    {%- assign current = site.data.projects.projects | where: "status", "current" %}
+    {%- assign past = site.data.projects.projects | where: "status", "past" %}
+    {%- if current.size > 0 %}
+    <h3 class="title-m">{{ I.projects_current[L] }}</h3>
+    {%- for p in current %}
+    {% include project-current.html p=p %}
+    {%- endfor %}
+    {%- endif %}
+    {%- if past.size > 0 %}
+    <h3 class="title-m">{{ I.projects_past[L] }}</h3>
+    {%- for p in past %}
+    {% include project-past.html p=p %}
+    {%- endfor %}
+    {%- endif %}
+  </section>
+</main>

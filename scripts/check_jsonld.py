@@ -118,7 +118,7 @@ def main():
             nodes = list(walk(b))
             vol = next((n.get("volumeNumber") for n in nodes if n.get("@type") == "PublicationVolume"), None)
             iss = next((n.get("issueNumber") for n in nodes if n.get("@type") == "PublicationIssue"), None)
-            if pub["type"] in ("article", "profile") and (vol, iss) != (
+            if pub["type"] == "article" and (vol, iss) != (
                 str(pub["volume"]) if "volume" in pub else None, str(pub["issue"]) if "issue" in pub else None
             ):
                 errors.append(f"{rel}: {pub['id']} volume/issue {vol}/{iss} do not match the data")
