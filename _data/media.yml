@@ -1,7 +1,7 @@
 # Media coverage, newest first (the order shown on the site). Templates build everything from these fields.
 # `id`: unique slug. `outlet`, `date` (YYYY-MM-DD, or YYYY-MM when the day is not known), `role` (quoted | guest | oped; labels in i18n.yml).
 # `headline`: exactly as published, in the language of the piece (`language`: es | en); never translated.
-# `summary_en` / `summary_es`: one line on the topic of the piece (not what Felipe argues), a noun phrase ending in a period, at most 100 characters; every entry has both and the page shows the one in its own language. No dashes (scripts/check_media.py).
+# `summary_en` / `summary_es`: one line on the topic of the piece (not what Felipe argues), a noun phrase ending in a period, at most 100 characters; every entry has both and the page shows the one in its own language. No dashes (scripts/check.py).
 # `authors`: op-eds written with others (`role: oped`); everyone in the printed order, with Felipe's name as in profile.yml. Used in the JSON-LD and not shown on the page.
 # `url`: link to the piece.
 # `schema_type`: optional, rarely used. Schema.org type of the JSON-LD item, instead of the one derived from `role` (op-ed: OpinionNewsArticle, guest: PodcastEpisode, quoted: NewsArticle). Only `VideoObject` is supported besides those, for a TV or video segment.

@@ -1,6 +1,6 @@
 # Questions of the theme pages. Each has an answer (the finding first, in plain text, no links) and a note under it: the data, the co-authors and
 # the paper, with a link to the publication on the same page (#pub-<id>). `sources` lists the publications linked in the note.
-# scripts/check_theme_answers.py checks the lengths, the links and the sources. The Research page lists the questions of every theme.
+# scripts/check.py checks the lengths, the links and the sources. The Research page lists the questions of every theme.
 # Texts of January 2027, written from the papers and checked against them one by one.
 democracy:
   questions:

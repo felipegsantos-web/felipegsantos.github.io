@@ -1,7 +1,7 @@
 # Who the site is about. `email` is the only place the address is written; templates build every mailto: link from it.
 # This file is the single source for the JSON-LD, llms.txt, the footer, the meta tags and the texts of the homepage.
 # City St George's appears in: description_*, bio_*, meta_description_*, home_posts_*, short_bio_* and the post `city`,
-# and in the front matter `description` of the CV and contact pages (en/ and es/). If that post ends, those are the lines to change.
+# and in the front matter (`title` or `description`) of the homepages, the CV and the contact pages. If that post ends, those are the lines to change.
 name: Felipe G. Santos
 # Other spellings of the name (schema.org alternateName). They are also highlighted in publication author lists, like `name`.
 name_variants:

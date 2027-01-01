@@ -40,8 +40,8 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          bundle exec jekyll build --trace 2>&1 | tee build.log
-          if grep -iE "warning|error|deprecat" build.log; then
+          bundle exec jekyll build --trace 2>&1 | tee "$RUNNER_TEMP/build.log"
+          if grep -iE "warning|error|deprecat" "$RUNNER_TEMP/build.log"; then
             echo "::error::The build printed warnings or errors"
             exit 1
           fi

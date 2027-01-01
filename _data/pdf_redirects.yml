@@ -1,5 +1,5 @@
 # Old PDF paths and where they moved (PDF file names start with the work's `year`). GitHub Pages cannot redirect files,
-# so 404.html reads this list at build time and redirects a visit to an old path. scripts/check_pdf_redirects.py checks it against _site.
+# so 404.html reads this list at build time and redirects a visit to an old path. scripts/check.py checks it.
 - old: /documents/publications/2022-pah-10-anos.pdf
   new: /documents/publications/2021-pah-10-anos.pdf
 - old: /documents/publications/2025-united-for-hungary.pdf
