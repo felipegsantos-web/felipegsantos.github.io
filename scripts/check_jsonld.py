@@ -42,7 +42,7 @@ def walk(node):
 MEDIA_TYPES = {"quoted": "NewsArticle", "guest": "PodcastEpisode", "oped": "OpinionNewsArticle"}
 
 
-def check_media(block, media):
+def check_media(block, media, name):
     """Problems of a media ItemList against media.yml."""
     items = block.get("itemListElement", [])
     if len(items) != len(media) or block.get("numberOfItems") != len(media):
@@ -64,7 +64,9 @@ def check_media(block, media):
         if it.get("position") != pos:
             errors.append(f"media item {pos} ({m['id']}): position {it.get('position')}")
         if m["role"] == "oped":
-            authors = [{"@id": PERSON}] + [{"@type": "Person", "name": w} for w in m.get("with", [])]
+            authors = [{"@id": PERSON} if a == name else {"@type": "Person", "name": a} for a in m.get("authors", [name])]
+            if {"@id": PERSON} not in authors:
+                errors.append(f"media item {pos} ({m['id']}): `authors` has no {name}")
             if node.get("author") != authors or "mentions" in node:
                 errors.append(f"media item {pos} ({m['id']}): author {node.get('author')!r}, expected {authors!r}")
         elif node.get("mentions") != {"@id": PERSON} or "author" in node:
@@ -96,7 +98,7 @@ def main():
         for b in data:
             if b.get("@type") == "ItemList":
                 media_pages.add(rel)
-                errors.extend(f"{rel}: {e}" for e in check_media(b, media))
+                errors.extend(f"{rel}: {e}" for e in check_media(b, media, profile["name"]))
         for b in data:
             m = re.match(r"https://www\.felipegsantos\.com/#work-(.+)", b.get("@id", ""))
             if not m:

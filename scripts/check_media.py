@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check _data/media.yml: non-empty summary_en / summary_es of exactly one sentence of at most 100 characters with no em or en dashes,
-no leftover gloss_en / gloss_es / always_gloss, and `with` only on op-eds. Usage: python3 scripts/check_media.py"""
+no leftover gloss_en / gloss_es / always_gloss, and `authors` only on op-eds. Usage: python3 scripts/check_media.py"""
 import re
 import sys
 from pathlib import Path
@@ -15,8 +15,8 @@ for m in media:
     for k in ("gloss_en", "gloss_es", "always_gloss"):
         if k in m:
             errors.append(f"{i}: leftover field {k}")
-    if "with" in m and m.get("role") != "oped":
-        errors.append(f"{i}: `with` is only for op-eds")
+    if "authors" in m and m.get("role") != "oped":
+        errors.append(f"{i}: `authors` is only for op-eds")
     for k in ("summary_en", "summary_es"):
         t = m.get(k)
         if not isinstance(t, str) or not t.strip():
