@@ -1,7 +1,7 @@
 # Projects (Research page and CV "Grants and projects"). In the order shown: current first, then past, newest first.
 # `status`: current | past.
-# Research page, current: name, years, official title, description, `funder`, `coordination`, `partners`, button to `url`.
-# Research page, past: name, years, official title, `tag_*`, link to `url`; the description opens with the Summary button.
+# Research page: name, years, official title and link to `url`. A current project also shows its description. A past one shows `tag_*`,
+# and its description opens with the Summary button.
 # CV: name, years, title and tag. No roles or grant numbers. Official titles keep their original spelling.
 # `url` is the project website. `url_label: report` is for a project without one: the link goes to a report and says so (i18n.yml).
 projects:
@@ -11,21 +11,8 @@ projects:
   years: 2025-2027
   tag_en: Funded by Horizon Europe
   tag_es: Financiado por Horizon Europe
-  funder: Horizon Europe
   title: "Interfaces for Democratic Participation: Deliberation, Mobilization, and Contestation Since the Onset of the Covid-19 Pandemic"
   url: https://www.interfaced.eu/
-  coordination: Dan Mercea, City St George's, University of London
-  partners:
-    - Babeș-Bolyai University
-    - Dublin City University
-    - Edgeryders
-    - ELTE Centre for Social Sciences
-    - European Citizen Action Service
-    - Goethe University Frankfurt
-    - Jasmine Foundation
-    - Universidad Carlos III de Madrid
-    - University of Copenhagen
-    - University of Parma
   description_en: "INTERFACED studies how people have taken part in politics since the Covid-19 pandemic, a period of declining trust in democracy and science and of growing social divisions. It examines how citizens interact with political institutions and whether these channels give them a real say in decision-making. The project combines surveys, experiments and fieldwork in eight European countries and Tunisia."
   description_es: "INTERFACED estudia cómo ha participado la ciudadanía en política desde la pandemia de Covid-19, un periodo de pérdida de confianza en la democracia y la ciencia y de divisiones sociales crecientes. Analiza cómo se relaciona la ciudadanía con las instituciones políticas y si esos cauces le dan una voz real en la toma de decisiones. El proyecto combina encuestas, experimentos y trabajo de campo en ocho países europeos y Túnez."
 - id: takepart

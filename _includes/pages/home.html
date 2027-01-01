@@ -1,5 +1,5 @@
 {%- include vars.html -%}
-{%- assign k_position = "position_" | append: L -%}{%- assign k_posts = "home_posts_" | append: L -%}{%- assign k_lead = "home_lead_" | append: L -%}{%- assign k_text = "home_text_" | append: L -%}{%- assign k_project = "home_project_" | append: L %}
+{%- assign k_position = "position_" | append: L -%}{%- assign k_posts = "home_posts_" | append: L -%}{%- assign k_lead = "home_lead_" | append: L -%}{%- assign k_text = "home_text_" | append: L %}
 <main class="page-home" id="main-content">
   <h1 class="home-name"><span class="sr-only">{{ profile.name }}</span><span class="home-name__wide">{% include name/name-wide.svg %}</span><span class="home-name__narrow">{% include name/name-narrow-first.svg %}{% include name/name-narrow-last.svg %}</span></h1>
   <div class="home-intro">
@@ -7,15 +7,11 @@
     <p class="home-lead">{{ profile[k_lead] }}</p>
     <div class="home-photo">
       <img class="home-photo__img" src="{{ rel }}{{ profile.image | remove_first: '/' }}" width="{{ profile.image_width }}" height="{{ profile.image_height }}" alt="{{ profile.name }}, {{ profile[k_position] }}" fetchpriority="high">
-      {%- comment -%}The icons are here twice: under the photo on wide screens, after the text on phones. site.css shows one of the two.{%- endcomment %}
-      <ul class="profile-icons profile-icons--side" role="list" aria-label="{{ I.profiles_label[L] }}">
+      <ul class="profile-icons" role="list" aria-label="{{ I.profiles_label[L] }}">
         {%- include profile-icons.html %}
       </ul>
     </div>
-    <div class="home-text"><p>{{ profile[k_text] }}</p><p>{{ profile[k_project] }}</p></div>
-    <ul class="profile-icons profile-icons--below" role="list" aria-label="{{ I.profiles_label[L] }}">
-      {%- include profile-icons.html %}
-    </ul>
+    <p class="home-text">{{ profile[k_text] }}</p>
   </div>
   <section class="home-themes" aria-labelledby="themes-heading">
     <div class="theme-grid">

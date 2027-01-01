@@ -1,6 +1,6 @@
 # Who the site is about. `email` is the only place the address is written; templates build every mailto: link from it.
 # This file is the single source for the JSON-LD, llms.txt, the footer, the meta tags and the texts of the homepage.
-# City St George's appears in: description_*, bio_*, meta_description_*, home_posts_*, home_project_*, short_bio_* and the post `city`,
+# City St George's appears in: description_*, bio_*, meta_description_*, home_posts_*, short_bio_* and the post `city`,
 # and in the front matter `description` of the CV and contact pages (en/ and es/). If that post ends, those are the lines to change.
 name: Felipe G. Santos
 # Other spellings of the name (schema.org alternateName). They are also highlighted in publication author lists, like `name`.
@@ -14,11 +14,12 @@ position_es: Investigador Ramón y Cajal
 email: fsantos@poli.uned.es
 orcid: 0000-0001-7006-2088
 twitter: "@feligsantos"
-# Homepage photo (30:37, twice the largest size on screen) and the 1200x630 image for og:image.
+# Homepage photo (30:37, cropped to 5:4 on phones) and the 1200x630 image that shows when someone shares a page (og:image).
+# Apps keep a copy of that image: after changing the file, raise the number in `?v=`.
 image: /images/felipe-g-santos-600.webp
 image_width: 600
 image_height: 740
-og_image: /images/felipe-g-santos-og.jpg
+og_image: /images/felipe-g-santos-og.jpg?v=2
 og_image_width: 1200
 og_image_height: 630
 # Canonical description. Used word for word wherever a description of Felipe is needed (JSON-LD, llms.txt).
@@ -50,18 +51,16 @@ bio_es: >-
 # Short descriptions for search results (160 characters at most). Only the homepages' <meta name="description"> and og:description
 # and the root page's <meta name="description"> use them; the JSON-LD keeps the full description above.
 meta_description_en: >-
-  Felipe G. Santos is a political sociologist, Ramón y Cajal Fellow at UNED, Spain, and Research Fellow at City St George's, University of London, UK.
+  Felipe G. Santos, political sociologist at UNED and City St George's, studies how citizens make democracies last or contribute to their erosion.
 meta_description_es: >-
-  Felipe G. Santos es sociólogo político, investigador Ramón y Cajal en la UNED e investigador en City St George's, University of London, Reino Unido.
-# Homepage, in this order: posts, lead sentence (the largest text under the name), text, current project. Inline HTML allowed.
+  Felipe G. Santos, sociólogo político en la UNED y City St George's, investiga cómo la ciudadanía hace que las democracias perduren o contribuye a su erosión.
+# Homepage, in this order: posts, lead sentence (the largest text under the name), text. Inline HTML allowed.
 home_posts_en: >-
-  I am a political sociologist, Ramón y Cajal Fellow at the Department of Political Science and Administration at
-  <a href="https://www.uned.es/" target="_blank" rel="noopener">UNED</a> and Research Fellow at the
-  Department of Sociology and Criminology at City St George's, University of London.
+  I am a political sociologist, Ramón y Cajal Fellow at the Department of Political Science and Administration at UNED
+  and Research Fellow at the Department of Sociology and Criminology at City St George's, University of London.
 home_posts_es: >-
-  Soy sociólogo político, investigador Ramón y Cajal en el Departamento de Ciencia Política y de la Administración de la
-  <a href="https://www.uned.es/" target="_blank" rel="noopener">UNED</a> e investigador en el
-  Departamento de Sociología y Criminología de City St George's, University of London.
+  Soy sociólogo político, investigador Ramón y Cajal en el Departamento de Ciencia Política y de la Administración de la UNED
+  e investigador en el Departamento de Sociología y Criminología de City St George's, University of London.
 home_lead_en: I study how citizens make democracies last or contribute to their erosion.
 home_lead_es: Investigo cómo la ciudadanía hace que las democracias perduren o contribuye a su erosión.
 home_text_en: >-
@@ -74,12 +73,6 @@ home_text_es: >-
   debilitar sus diferentes componentes. Combino encuestas y experimentos de encuesta con datos de redes sociales e
   investigación cualitativa para estudiar cómo la idea que cada persona tiene de la democracia condiciona su participación
   política, electoral y no electoral, y cómo participar en política cambia esa idea.
-home_project_en: >-
-  At City St George's, I work on <a href="https://www.interfaced.eu/" target="_blank" rel="noopener">INTERFACED</a>,
-  a project funded by Horizon Europe.
-home_project_es: >-
-  En City St George's trabajo en <a href="https://www.interfaced.eu/" target="_blank" rel="noopener">INTERFACED</a>,
-  un proyecto financiado por Horizon Europe.
 # First sentence of the Research page.
 research_intro_en: >-
   My work combines cross-national surveys and survey experiments with social media and network analysis, interviews and ethnography.

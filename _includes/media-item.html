@@ -4,9 +4,9 @@
 {%- assign k_summary = "summary_" | append: L -%}
 {%- assign date_parts = m.date | append: "" | split: "-" -%}
 {%- assign month_index = date_parts[1] | plus: 0 | minus: 1 -%}
-<article class="media-item" data-group="{{ m.role }}">
+<article class="media-item">
   <p class="year{% if include.previous == date_parts[0] %} is-repeated{% endif %}">{{ date_parts[0] }}</p>
-  <div class="media-item__outlet"><p>{{ I.media_role[m.role].label[L] }}</p><p><b>{{ m.outlet }}</b></p><p><time datetime="{{ m.date }}">{{ I.month_names[L][month_index] }}<span class="sr-only"> {% if L == "es" %}de {% endif %}{{ date_parts[0] }}</span></time></p></div>
+  <div class="media-item__outlet"><p>{{ I.media_role[m.role][L] }}</p><p><b>{{ m.outlet }}</b></p><p><time datetime="{{ m.date }}">{{ I.month_names[L][month_index] }}<span class="sr-only"> {% if L == "es" %}de {% endif %}{{ date_parts[0] }}</span></time></p></div>
   <div class="row-main">
     <h2 class="row-title"{% if m.language != L %} lang="{{ m.language }}"{% endif %}><a href="{{ m.url | escape }}" target="_blank" rel="noopener" data-goatcounter-click="media-{{ m.id }}">{{ m.headline }}</a></h2>
     <p>{{ m[k_summary] }}</p>

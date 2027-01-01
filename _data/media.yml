@@ -5,6 +5,15 @@
 # `authors`: op-eds written with others (`role: oped`); everyone in the printed order, with Felipe's name as in profile.yml. Used in the JSON-LD and not shown on the page.
 # `url`: link to the piece.
 # `schema_type`: optional, rarely used. Schema.org type of the JSON-LD item, instead of the one derived from `role` (op-ed: OpinionNewsArticle, guest: PodcastEpisode, quoted: NewsArticle). Only `VideoObject` is supported besides those, for a TV or video segment.
+- id: 2026-eldiario-es-2
+  outlet: elDiario.es
+  date: '2026-12-24'
+  role: quoted
+  headline: La escuela de Maréchal-Le Pen en Madrid para formar élites de extrema derecha recoge sus frutos con Vox
+  language: es
+  summary_en: Vox's deputies and senators with links to ISSEP, a school for far-right elites in Madrid.
+  summary_es: Los diputados y senadores de Vox vinculados al ISSEP, escuela de élites de ultraderecha en Madrid.
+  url: https://www.eldiario.es/sociedad/escuela-marechal-le-pen-madrid-formar-elites-extrema-derecha-recoge-frutos-vox_1_13753416.html
 - id: 2026-la-septima
   # Felipe's segment runs from 1:25:40 to 1:32:48 of the video (the t=5140s in the url opens it at the start).
   outlet: La Séptima (La Diana)

@@ -38,11 +38,10 @@ nav:
 research_heading: {en: Research themes, es: Temas de investigación}
 projects_heading: {en: Projects, es: Proyectos}
 projects_intro: {en: "Funded research projects, current and past.", es: "Proyectos de investigación financiados, en curso y anteriores."}
-projects_current: {en: Current, es: En curso}
-projects_past: {en: Past, es: Anteriores}
-project_funding: {en: Funding, es: Financiación}
-project_coordination: {en: Coordination, es: Coordinación}
-project_partners: {en: Partners, es: Socios}
+# The two groups of projects, in this order. The keys are the values of `status` in projects.yml.
+project_status:
+  current: {en: Current, es: En curso}
+  past: {en: Past, es: Anteriores}
 # Text of the link to `url` in projects.yml: the website, or what `url_label` says.
 project_link:
   website: {en: Project website, es: Web del proyecto}
@@ -97,17 +96,11 @@ theme_path: {en: /en/publications/theme/, es: /es/publicaciones/tema/}
 back_to_research: {en: All research themes, es: Todos los temas de investigación}
 theme_publications_heading: {en: Publications on this theme, es: Publicaciones sobre este tema}
 # ---------- media ----------
-filter_media_label: {en: Filter media, es: Filtrar medios}
-media_filter_all: {en: All, es: Todos}
-# Read by screen readers after a filter is used: "7 results".
-media_count:
-  one: {en: result, es: resultado}
-  other: {en: results, es: resultados}
-# Roles in media.yml. `label` heads each item; `filter` is the button text.
+# Roles in media.yml: the words over each outlet.
 media_role:
-  quoted: {label: {en: Quoted in, es: Citado en}, filter: {en: Quoted in, es: Citado en}}
-  guest: {label: {en: Guest on, es: Invitado en}, filter: {en: Guest on, es: Invitado en}}
-  oped: {label: {en: Op-ed, es: Artículo de opinión}, filter: {en: Op-eds, es: Artículos de opinión}}
+  quoted: {en: Quoted in, es: Citado en}
+  guest: {en: Guest on, es: Invitado en}
+  oped: {en: Op-ed, es: Artículo de opinión}
 month_names:
   en: [January, February, March, April, May, June, July, August, September, October, November, December]
   es: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]

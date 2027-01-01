@@ -1,18 +1,26 @@
-{%- comment -%}A past project (`p`), in one row: years, name, official title, funder, link; the description opens with the Summary button.{%- endcomment -%}
+{%- comment -%}
+  A project (`p`), in one row: years, name, official title, link. A current project shows its description;
+  a past one shows its funder, and the description opens with the Summary button.
+{%- endcomment -%}
 {%- include vars.html -%}
 {%- assign p = include.p -%}
 {%- assign k_tag = "tag_" | append: L -%}{%- assign k_desc = "description_" | append: L -%}
-{%- assign link_kind = p.url_label | default: "website" -%}
-{%- assign title_lang = "" -%}{%- if L != "en" %}{% assign title_lang = ' lang="en"' %}{% endif -%}
-<article class="work project-row" id="project-{{ p.id }}">
+{%- assign link_kind = p.url_label | default: "website" %}
+<article class="work project" id="project-{{ p.id }}">
   <p class="year">{% include years.html value=p.years %}</p>
-  <div class="row-main"><h4>{{ p.name }}</h4><p{{ title_lang }}>{{ p.title | escape }}</p></div>
+  <div class="row-main"><h4>{{ p.name }}</h4><p{% if L != "en" %} lang="en"{% endif %}>{{ p.title | escape }}</p>{% if p.status == "current" %}<p class="project__text">{{ p[k_desc] }}</p>{% endif %}</div>
   <div class="work__links">
+    {%- if p.status == "past" %}
     <p>{{ p[k_tag] }}</p>
+    {%- endif %}
     {%- if p.url %}
     <a href="{{ p.url }}" target="_blank" rel="noopener" data-goatcounter-click="project-{{ p.id }}">{{ I.project_link[link_kind][L] }}<span class="sr-only">: {{ p.name }}</span></a>
     {%- endif %}
+    {%- if p.status == "past" %}
     <button class="toggle" type="button" aria-expanded="false" aria-controls="summary-{{ p.id }}" aria-label="{{ I.summary_label[L] }}: {{ p.name }}">{{ I.summary_label[L] }}</button>
+    {%- endif %}
   </div>
+  {%- if p.status == "past" %}
   <div class="summary fold" id="summary-{{ p.id }}"><p>{{ p[k_desc] }}</p></div>
+  {%- endif %}
 </article>

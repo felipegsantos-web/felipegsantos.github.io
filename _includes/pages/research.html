@@ -16,19 +16,14 @@
   </div>
   <section class="projects" aria-labelledby="projects-heading">
     <div class="section-head"><h2 class="title-l" id="projects-heading">{{ I.projects_heading[L] }}</h2><p class="intro">{{ I.projects_intro[L] }}</p></div>
-    {%- assign current = site.data.projects.projects | where: "status", "current" %}
-    {%- assign past = site.data.projects.projects | where: "status", "past" %}
-    {%- if current.size > 0 %}
-    <h3 class="title-m">{{ I.projects_current[L] }}</h3>
-    {%- for p in current %}
-    {% include project-current.html p=p %}
+    {%- for group in I.project_status %}
+    {%- assign projects = site.data.projects.projects | where: "status", group[0] %}
+    {%- if projects.size > 0 %}
+    <h3 class="title-m">{{ group[1][L] }}</h3>
+    {%- for p in projects %}
+    {% include project.html p=p %}
     {%- endfor %}
     {%- endif %}
-    {%- if past.size > 0 %}
-    <h3 class="title-m">{{ I.projects_past[L] }}</h3>
-    {%- for p in past %}
-    {% include project-past.html p=p %}
     {%- endfor %}
-    {%- endif %}
   </section>
 </main>
