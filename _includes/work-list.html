@@ -9,7 +9,7 @@
 {%- for y in years -%}
 {%- for pub in works -%}
 {%- if pub.year == y -%}
-{% include work.html pub=pub previous=previous %}
+{% include work.html pub=pub previous=previous theme=include.theme_slug %}
 {% unless pub.version_of %}{% assign previous = y %}{% endunless -%}
 {%- endif -%}
 {%- endfor -%}

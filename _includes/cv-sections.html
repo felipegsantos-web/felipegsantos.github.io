@@ -13,7 +13,7 @@
     {%- endfor %}
     {%- elsif sec.source == "projects" %}
     {%- for p in site.data.projects.projects %}
-    <li><span>{% include years.html value=p.years %}</span><div><h3 class="row-title">{{ p.name }}</h3><p>{{ p.title | escape }}</p><p class="funder">{{ p[k_tag] }}</p></div></li>
+    <li><span>{% include years.html value=p.years %}</span><div><h3 class="row-title">{{ p.name }}</h3><p{% if L != "en" %} lang="en"{% endif %}>{{ p.title | escape }}</p><p class="funder">{{ p[k_tag] }}</p></div></li>
     {%- endfor %}
     {%- else %}
     {%- for e in sec.entries %}

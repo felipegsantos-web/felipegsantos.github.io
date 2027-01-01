@@ -1,7 +1,7 @@
 {%- comment -%}
   One publication (`pub`): year, title, authors, venue; its type, PDF, DOI and the button that opens the summary. Used by the full list and the theme pages.
   `previous` is the year of the row above: the year shows once and stays in every row for screen readers.
-  A chapter with `version_of` is hidden until the Chapters filter is used, because it is also a line under its article.
+  A chapter with `version_of` is hidden until the Chapters filter is used, because it is also a line under its article. On a theme page (`theme`) it is only that line, which takes its `#pub-` anchor.
 {%- endcomment -%}
 {%- include vars.html -%}
 {%- assign group = I.pub_type_group[pub.type] -%}
@@ -29,7 +29,7 @@
     <p class="work__venue"{{ venue_lang }}>{{ venue }}</p>
     {%- endif %}
     {%- if chapter %}
-    <p class="work__version">{{ I.also_chapter[L] }} <em{% if chapter.lang != L %} lang="{{ chapter.lang }}"{% endif %}>{{ chapter.book_title }}</em> ({{ chapter.publisher }}, {{ chapter.year }}): <a href="{{ chapter.pdf }}" download data-goatcounter-click="pdf-{{ chapter.id }}">{{ I.pdf_label[L] }}{{ sr_title }}</a>, <a href="https://doi.org/{{ chapter.doi }}" target="_blank" rel="noopener">DOI{{ sr_title }}</a></p>
+    <p class="work__version"{% if include.theme %} id="pub-{{ chapter.id }}"{% endif %}>{{ I.also_chapter[L] }} <em{% if chapter.lang != L %} lang="{{ chapter.lang }}"{% endif %}>{{ chapter.book_title }}</em> ({{ chapter.publisher }}, {{ chapter.year }}): <a href="{{ chapter.pdf }}" download data-goatcounter-click="pdf-{{ chapter.id }}">{{ I.pdf_label[L] }}{{ sr_title }}</a>, <a href="https://doi.org/{{ chapter.doi }}" target="_blank" rel="noopener">DOI{{ sr_title }}</a></p>
     {%- endif %}
     {%- if pub.version_of %}
     {%- assign article = site.data.publications | where: "id", pub.version_of | first %}

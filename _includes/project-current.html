@@ -3,9 +3,10 @@
 {%- assign p = include.p -%}
 {%- assign k_desc = "description_" | append: L -%}
 {%- assign link_kind = p.url_label | default: "website" -%}
+{%- assign title_lang = "" -%}{%- if L != "en" %}{% assign title_lang = ' lang="en"' %}{% endif -%}
 <article class="project" id="project-{{ p.id }}">
   <p class="year">{% include years.html value=p.years %}</p>
-  <div class="project__head"><h4>{{ p.name }}</h4><p class="project__title">{{ p.title | escape }}</p></div>
+  <div class="project__head"><h4>{{ p.name }}</h4><p class="project__title"{{ title_lang }}>{{ p.title | escape }}</p></div>
   <div class="project__text">
     <p>{{ p[k_desc] }}</p>
     {%- if p.url %}
